@@ -72,11 +72,28 @@
     align-items: center;
     justify-content: center;
     padding-bottom: 40px;
+    padding-top: 40px;
+   
+}
+.team-member1 {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row-reverse;
+    max-width:1400px;
+    gap: 80px;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 40px;
+    padding-top: 40px;
    
 }
 .team-member p{
     max-width:700px;
-    font-size: clamp(0.7em, 1.2vw, 1.1em);
+    font-size: clamp(0.9rem, 1.2vw, 1.1em);
+}
+.team-member1 p{
+    max-width:700px;
+    font-size: clamp(0.9rem, 1.2vw, 1.1em);
 }
 
 .team-photo {
@@ -157,6 +174,18 @@
 .cta-button3{
     margin-top: 50px;
 }
+@media (max-width: 76.9375rem) {
+        .team-member {
+        flex-direction: column;
+        gap: 20px;
+        padding: 40px 15px;
+    }
+     .team-member1 {
+        flex-direction: column;
+        gap: 20px;
+        padding: 40px 15px;
+    }
+    }
 @media (max-width: 70.625rem) {
     .intro-section h1 {
         font-size: 2em;
@@ -206,12 +235,25 @@
     .team-member {
         flex-direction: column;
         gap: 20px;
-        padding: 0 15px;
+        padding: 40px 15px;
+    }
+     .team-member1 {
+        flex-direction: column;
+        gap: 20px;
+        padding: 40px 15px;
     }
 
     .team-member p {
         width: 100%;
         font-size: clamp(0.9rem, 1vw, 1em);
+    }
+.team-member1 p {
+        width: 100%;
+        font-size: clamp(0.9rem, 1vw, 1em);
+    }
+    .team-photo {
+        max-width: 200px;
+        max-height: 200px;
     }
 
     .team-photo {
