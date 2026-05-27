@@ -97,7 +97,7 @@
 }
 
 .team-photo {
-    max-width: 350px;
+    width: 350px;
     height: 350px;
     border-radius: 50%;
     border: 3px solid #fe5b26;
