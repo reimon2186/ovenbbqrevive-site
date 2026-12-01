@@ -1278,3 +1278,28 @@ img {
     color: #333;
     line-height: 1.6;
 }
+
+/* Before and after photos */
+.before-after {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 20px 30px;
+    text-align: center;
+}
+.before-after h2 {
+    font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+    margin-bottom: 8px;
+}
+.before-after figure {
+    margin: 0 0 24px;
+}
+.before-after img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.before-after figcaption {
+    margin-top: 8px;
+    color: #555;
+    font-size: 0.95rem;
+}
