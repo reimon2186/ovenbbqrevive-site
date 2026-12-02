@@ -135,7 +135,6 @@
 /privacy-policy /privacypolicy 301
 /terms-and-conditions /tcs 301
 /white-goods / 301
-/services/* / 301
 /services / 301
 /blog / 301
 /gallery / 301
@@ -267,3 +266,6 @@
 /oven-repairs/surrey/walton.html /oven-repairs 301
 /oven-repairs/surrey/woking /oven-repairs 301
 /oven-repairs/surrey/woking.html /oven-repairs 301
+
+# Wildcard rules last: Cloudflare treats every rule after the first wildcard as a wildcard rule (limit 100)
+/services/* / 301
