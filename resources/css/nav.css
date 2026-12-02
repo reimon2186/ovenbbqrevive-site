@@ -417,5 +417,23 @@
       }
   }
 
-  
- 
+/* Phone menu (Dec 2026): show the menu button and lay the menu out as a simple list.
+   Some desktop rules above sit outside their media query, so these overrides come last. */
+@media only screen and (max-width: 63.9375rem) {
+  #cs-navigation .cs-container { gap: 0.5rem; }
+  #cs-navigation .cs-nav { order: 3; width: auto; height: auto; }
+  #cs-navigation .cs-toggle { display: flex; justify-content: center; align-items: center; width: 3rem; height: 3rem; padding: 0; margin: 0; background: transparent; border: 0; cursor: pointer; position: relative; z-index: 20; }
+  #cs-navigation .cs-toggle .cs-box { width: 1.75rem; height: 1.125rem; position: relative; }
+  #cs-navigation .cs-toggle .cs-line { height: 2px; width: 100%; left: 50%; transform: translateX(-50%); }
+  #cs-navigation .cs-toggle .cs-line1 { top: 0; }
+  #cs-navigation .cs-toggle .cs-line2 { top: 50%; transform: translate(-50%, -50%); }
+  #cs-navigation .cs-toggle .cs-line3 { top: auto; bottom: 0; }
+  #cs-navigation .cs-toggle.cs-active .cs-line1 { top: 50%; transform: translate(-50%, -50%) rotate(225deg); }
+  #cs-navigation .cs-toggle.cs-active .cs-line2 { top: 50%; transform: translate(-50%, -50%) rotate(-225deg); }
+  #cs-navigation .cs-toggle.cs-active .cs-line3 { opacity: 0; }
+  #cs-navigation .cs-ul-wrapper { display: block; position: absolute; top: 100%; left: 0; width: 100%; height: auto; padding: 0; }
+  #cs-navigation .cs-ul { height: auto; max-height: 75vh; padding: 1rem 0 1.5rem; gap: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
+  #cs-navigation .cs-li { height: auto; min-height: 0; margin: 0; padding: 0; line-height: 1.2; }
+  #cs-navigation .cs-li-link { display: block; height: auto; padding: 0.8rem 1rem; font-size: 1.25rem; color: #000; }
+  #cs-navigation .cs-li-link:before { display: none; }
+}
