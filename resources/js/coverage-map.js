@@ -27,9 +27,12 @@ document.addEventListener('DOMContentLoaded', function () {
     ['Godalming', 51.1857, -0.6116, 'right'], ['Farnham', 51.2149, -0.7990, 'left'], ['Farnborough', 51.2868, -0.7526, 'left'],
     ['Esher', 51.3696, -0.3657, 'right']
   ];
+  // On phones the map is narrow, so labels on the east edge point inwards.
+  var narrow = el.clientWidth < 520;
   towns.forEach(function (t) {
+    var dir = narrow && t[2] > -0.35 ? 'left' : t[3];
     L.circleMarker([t[1], t[2]], { radius: 4, color: '#333333', weight: 1, fillColor: '#333333', fillOpacity: 0.8 })
       .addTo(map)
-      .bindTooltip(t[0], { permanent: true, direction: t[3], offset: [t[3] === 'left' ? -6 : 6, 0], className: 'coverage-town' });
+      .bindTooltip(t[0], { permanent: true, direction: dir, offset: [dir === 'left' ? -6 : 6, 0], className: 'coverage-town' });
   });
 });
