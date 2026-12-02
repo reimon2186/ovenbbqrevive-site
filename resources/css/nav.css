@@ -436,4 +436,5 @@
   #cs-navigation .cs-li { height: auto; min-height: 0; margin: 0; padding: 0; line-height: 1.2; }
   #cs-navigation .cs-li-link { display: block; height: auto; padding: 0.8rem 1rem; font-size: 1.25rem; color: #000; }
   #cs-navigation .cs-li-link:before { display: none; }
+  #cs-navigation.cs-active:before { top: 100%; }
 }
