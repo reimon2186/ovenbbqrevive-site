@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
     .bindTooltip('Oven &amp; BBQ Revive, Knaphill', { permanent: true, direction: 'bottom', offset: [0, 8], className: 'coverage-base' });
   var towns = [
     ['Guildford', 51.2362, -0.5704, 'right'], ['Camberley', 51.3360, -0.7430, 'left'], ['Bracknell', 51.4136, -0.7505, 'left'],
-    ['Ascot', 51.4084, -0.6707, 'right'], ['Staines', 51.4334, -0.5100, 'right'], ['Weybridge', 51.3717, -0.4573, 'right'],
+    ['Ascot', 51.4084, -0.6707, 'right'], ['Staines', 51.4334, -0.5100, 'right'], ['Weybridge', 51.3717, -0.4573, 'left'],
     ['Epsom', 51.3360, -0.2670, 'right'], ['Leatherhead', 51.2969, -0.3290, 'right'], ['Reigate', 51.2370, -0.2056, 'right'],
     ['Godalming', 51.1857, -0.6116, 'right'], ['Farnham', 51.2149, -0.7990, 'left'], ['Farnborough', 51.2868, -0.7526, 'left'],
     ['Esher', 51.3696, -0.3657, 'right']
