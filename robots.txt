@@ -1,8 +1,4 @@
 User-agent: *
-Disallow: /search/
-Disallow: /privacy-policy/
-Disallow: /terms-and-conditions/
-
-Allow: /resources/images/
+Allow: /
 
 Sitemap: https://ovenbbqrevive.co.uk/sitemap.xml
