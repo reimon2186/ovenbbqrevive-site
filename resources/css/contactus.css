@@ -232,3 +232,9 @@ form#contactForm button:hover {
         height: 320px;
     }
 }
+
+/* The page is taller now it includes the coverage section */
+.contact-main {
+    height: auto;
+    min-height: calc(100vh - 200px);
+}

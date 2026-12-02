@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var el = document.getElementById('coverage-map');
   if (!el || typeof L === 'undefined') return;
   var base = [51.3175, -0.6060];
-  var map = L.map(el, { scrollWheelZoom: false, zoomControl: true });
+  var map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView(base, 9);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 14,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
