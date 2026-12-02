@@ -1313,3 +1313,26 @@ img {
     clip: rect(0 0 0 0);
     white-space: nowrap;
 }
+
+/* Town pages and hub area lists (Dec 2026) */
+.feature p a, .cleaning-process .text p a, .faq-list p a, .intro-text a, .faults-intro a, .cs-item-p a, .booking-process p a {
+    color: #005484;
+    text-decoration: underline;
+}
+.faults-intro {
+    max-width: 60rem;
+    margin: 0 auto 1.5rem;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.6;
+    text-align: left;
+}
+.area-links-note {
+    text-align: center;
+    max-width: 60rem;
+    margin: 1.5rem auto 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+.area-links-note a {
+    color: #005484;
+    text-decoration: underline;
+}
