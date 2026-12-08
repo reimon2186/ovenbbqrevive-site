@@ -1,4 +1,4 @@
-// Coverage map on the contact page: a shaded circle of about 18 miles
+// Coverage map on the contact page: a shaded circle of about 22 miles
 // around the Knaphill base, with the main towns marked.
 document.addEventListener('DOMContentLoaded', function () {
   var el = document.getElementById('coverage-map');
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   var area = L.circle(base, {
-    radius: 29000,
+    radius: 35000,
     color: '#fe5b26',
     weight: 2,
     fillColor: '#fe5b26',
@@ -25,7 +25,8 @@ document.addEventListener('DOMContentLoaded', function () {
     ['Ascot', 51.4084, -0.6707, 'right'], ['Staines', 51.4334, -0.5100, 'right'], ['Weybridge', 51.3717, -0.4573, 'left'],
     ['Epsom', 51.3360, -0.2670, 'right'], ['Leatherhead', 51.2969, -0.3290, 'right'], ['Reigate', 51.2370, -0.2056, 'right'],
     ['Godalming', 51.1857, -0.6116, 'right'], ['Farnham', 51.2149, -0.7990, 'left'], ['Farnborough', 51.2868, -0.7526, 'left'],
-    ['Esher', 51.3696, -0.3657, 'right']
+    ['Esher', 51.3696, -0.3657, 'right'], ['Wokingham', 51.4112, -0.8339, 'left'], ['Cranleigh', 51.1412, -0.4880, 'right'],
+    ['Haslemere', 51.0890, -0.7120, 'right'], ['Horley', 51.1740, -0.1720, 'right']
   ];
   // On phones the map is narrow, so labels on the east edge point inwards.
   var narrow = el.clientWidth < 520;
