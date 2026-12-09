@@ -230,8 +230,6 @@
 /oven-cleaning/surrey/oxshott.html /oven-cleaning/surrey/esher 301
 /oven-repairs/hampshire/aldershot /oven-repairs 301
 /oven-repairs/hampshire/aldershot.html /oven-repairs 301
-/oven-repairs/hampshire/farnborough /oven-repairs 301
-/oven-repairs/hampshire/farnborough.html /oven-repairs 301
 /oven-repairs/hampshire/yateley /oven-repairs 301
 /oven-repairs/hampshire/yateley.html /oven-repairs 301
 /oven-repairs/surrey/addlestone /oven-repairs 301
@@ -240,10 +238,8 @@
 /oven-repairs/surrey/ascot.html /oven-repairs 301
 /oven-repairs/surrey/bagshot /oven-repairs 301
 /oven-repairs/surrey/bagshot.html /oven-repairs 301
-/oven-repairs/surrey/bracknell /oven-repairs 301
-/oven-repairs/surrey/bracknell.html /oven-repairs 301
-/oven-repairs/surrey/camberley /oven-repairs 301
-/oven-repairs/surrey/camberley.html /oven-repairs 301
+/oven-repairs/surrey/bracknell /oven-repairs/berkshire/bracknell 301
+/oven-repairs/surrey/bracknell.html /oven-repairs/berkshire/bracknell 301
 /oven-repairs/surrey/chertsey /oven-repairs 301
 /oven-repairs/surrey/chertsey.html /oven-repairs 301
 /oven-repairs/surrey/chobham /oven-repairs 301
@@ -264,8 +260,6 @@
 /oven-repairs/surrey/staines.html /oven-repairs 301
 /oven-repairs/surrey/walton /oven-repairs 301
 /oven-repairs/surrey/walton.html /oven-repairs 301
-/oven-repairs/surrey/woking /oven-repairs 301
-/oven-repairs/surrey/woking.html /oven-repairs 301
 
 # Wildcard rules last: Cloudflare treats every rule after the first wildcard as a wildcard rule (limit 100)
 /services/* / 301
