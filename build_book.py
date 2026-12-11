@@ -80,6 +80,28 @@ def range_cooker(doors):
     return svg(body)
 
 
+def premium_range():
+    """Premium range (Wolf, Mercury, Falcon...): heavier build, big knobs, towel rail, chunky handles."""
+    body = ''
+    body += f'<path d="M12 28 L148 28 L139 14 L21 14 Z" fill="{GLASS}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
+    for cx in (40, 64, 96, 120):
+        body += f'<ellipse cx="{cx}" cy="21" rx="8" ry="3.5" fill="none" stroke="{INK}" stroke-width="2"/>'
+    body += f'<rect x="8" y="28" width="144" height="100" rx="5" fill="#fff" stroke="{INK}" stroke-width="3.5"/>'
+    # large knobs with peach rims
+    for kx in range(22, 146, 17):
+        body += f'<circle cx="{kx}" cy="39" r="5.2" fill="{PEACH}" stroke="{INK}" stroke-width="2"/>'
+    # towel rail
+    body += f'<line x1="14" y1="51" x2="146" y2="51" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>'
+    body += f'<line x1="18" y1="47" x2="18" y2="51" stroke="{INK}" stroke-width="2"/><line x1="142" y1="47" x2="142" y2="51" stroke="{INK}" stroke-width="2"/>'
+    # two big doors with chunky bar handles
+    for x, w in ((15, 76), (96, 49)):
+        body += f'<rect x="{x}" y="57" width="{w}" height="65" rx="4" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+        body += f'<rect x="{x+6}" y="61" width="{w-12}" height="5" rx="2.5" fill="{INK}"/>'
+        body += f'<rect x="{x+7}" y="71" width="{w-14}" height="45" rx="3" fill="{GLASS}"/>'
+    body += f'<rect x="12" y="128" width="14" height="7" fill="{INK}"/><rect x="134" y="128" width="14" height="7" fill="{INK}"/>'
+    return svg(body)
+
+
 DRAW = {
     # built-in single: about 60 x 60 cm, so drawn near square
     'single': svg(builtin_single(30, 22, 100, 96)),
@@ -94,7 +116,113 @@ DRAW = {
     'range2': range_cooker(2),
     'range3': range_cooker(3),
     'range4': range_cooker(4),
+    'premium': premium_range(),
 }
+
+# ---------------- barbecue drawings ----------------
+def bbq_gas(burners):
+    w = 64 + burners * 8          # wider barbecue for more burners
+    x = 80 - w / 2
+    b = ''
+    # side shelves
+    b += f'<rect x="{x-22}" y="64" width="22" height="6" rx="2" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+    b += f'<rect x="{x+w}" y="64" width="22" height="6" rx="2" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+    # hood
+    b += f'<path d="M{x} 64 L{x} 40 Q{x} 22 {x+18} 22 L{x+w-18} 22 Q{x+w} 22 {x+w} 40 L{x+w} 64 Z" fill="#fff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    b += f'<rect x="{x+10}" y="30" width="{w-20}" height="22" rx="4" fill="{GLASS}"/>'
+    b += f'<line x1="{x+14}" y1="57" x2="{x+w-14}" y2="57" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>'
+    # control panel with one knob per burner
+    b += f'<rect x="{x}" y="64" width="{w}" height="16" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    gap = w / (burners + 1)
+    for i in range(burners):
+        b += f'<circle cx="{x+gap*(i+1):.1f}" cy="72" r="4.2" fill="{ORANGE}" stroke="{INK}" stroke-width="1.5"/>'
+    # cart
+    b += f'<rect x="{x+4}" y="80" width="{w-8}" height="38" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<line x1="80" y1="82" x2="80" y2="116" stroke="{INK}" stroke-width="2"/>'
+    b += f'<rect x="{x+10}" y="86" width="{w/2-16}" height="26" rx="2" fill="{GLASS}"/>'
+    b += f'<rect x="{86}" y="86" width="{w/2-16}" height="26" rx="2" fill="{GLASS}"/>'
+    b += f'<circle cx="{x+12}" cy="124" r="6" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<circle cx="{x+w-12}" cy="124" r="6" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    return svg(b)
+
+
+def bbq_portable(burners):
+    w = 70 + burners * 10
+    x = 80 - w / 2
+    b = ''
+    b += f'<path d="M{x} 80 L{x} 58 Q{x} 40 {x+20} 40 L{x+w-20} 40 Q{x+w} 40 {x+w} 58 L{x+w} 80 Z" fill="#fff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    b += f'<rect x="{x+12}" y="48" width="{w-24}" height="18" rx="4" fill="{GLASS}"/>'
+    b += f'<line x1="{x+16}" y1="72" x2="{x+w-16}" y2="72" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>'
+    b += f'<rect x="{x}" y="80" width="{w}" height="16" rx="3" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    gap = w / (burners + 1)
+    for i in range(burners):
+        b += f'<circle cx="{x+gap*(i+1):.1f}" cy="88" r="4.2" fill="{ORANGE}" stroke="{INK}" stroke-width="1.5"/>'
+    b += f'<line x1="{x+10}" y1="96" x2="{x+4}" y2="112" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<line x1="{x+w-10}" y1="96" x2="{x+w-4}" y2="112" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    return svg(b)
+
+
+def bbq_kettle():
+    b = ''
+    b += f'<line x1="62" y1="96" x2="50" y2="128" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<line x1="98" y1="96" x2="110" y2="128" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<line x1="80" y1="100" x2="80" y2="126" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<circle cx="50" cy="128" r="5" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<circle cx="110" cy="128" r="5" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<path d="M38 66 A42 38 0 0 0 122 66 Z" fill="#fff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    b += f'<path d="M38 64 A42 40 0 0 1 122 64 Z" fill="{GLASS}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    b += f'<line x1="66" y1="22" x2="94" y2="22" stroke="{ORANGE}" stroke-width="5" stroke-linecap="round"/>'
+    b += f'<line x1="70" y1="22" x2="70" y2="27" stroke="{INK}" stroke-width="2"/><line x1="90" y1="22" x2="90" y2="27" stroke="{INK}" stroke-width="2"/>'
+    b += f'<line x1="36" y1="65" x2="124" y2="65" stroke="{INK}" stroke-width="3"/>'
+    return svg(b)
+
+
+def bbq_kamado():
+    b = ''
+    b += f'<rect x="20" y="66" width="24" height="5" rx="2" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+    b += f'<rect x="116" y="66" width="24" height="5" rx="2" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+    b += f'<line x1="58" y1="108" x2="50" y2="130" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<line x1="102" y1="108" x2="110" y2="130" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<ellipse cx="80" cy="70" rx="36" ry="44" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<path d="M44 70 A36 44 0 0 1 116 70 Z" fill="{GLASS}" stroke="none"/>'
+    b += f'<line x1="44" y1="70" x2="116" y2="70" stroke="{INK}" stroke-width="3"/>'
+    b += f'<rect x="72" y="22" width="16" height="7" rx="2" fill="{INK}"/>'
+    b += f'<line x1="70" y1="58" x2="90" y2="58" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>'
+    b += f'<rect x="72" y="92" width="16" height="8" rx="2" fill="{PEACH}" stroke="{INK}" stroke-width="1.5"/>'
+    return svg(b)
+
+
+def bbq_pellet():
+    b = ''
+    b += f'<rect x="22" y="40" width="26" height="36" rx="3" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<rect x="27" y="46" width="16" height="7" rx="1.5" fill="{INK}"/>'
+    b += f'<path d="M48 80 L48 58 Q48 38 70 38 L120 38 Q142 38 142 58 L142 80 Z" fill="{GLASS}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    b += f'<line x1="64" y1="70" x2="126" y2="70" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>'
+    b += f'<rect x="48" y="80" width="94" height="14" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<line x1="56" y1="94" x2="56" y2="126" stroke="{INK}" stroke-width="3"/><line x1="134" y1="94" x2="134" y2="126" stroke="{INK}" stroke-width="3"/>'
+    b += f'<line x1="56" y1="112" x2="134" y2="112" stroke="{INK}" stroke-width="2.5"/>'
+    b += f'<circle cx="134" cy="126" r="5" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    return svg(b)
+
+
+def bbq_smoker():
+    b = ''
+    b += f'<line x1="58" y1="114" x2="50" y2="132" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<line x1="102" y1="114" x2="110" y2="132" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<rect x="52" y="44" width="56" height="72" rx="4" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<path d="M52 46 Q52 14 80 14 Q108 14 108 46 Z" fill="{GLASS}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    b += f'<line x1="72" y1="28" x2="88" y2="28" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>'
+    b += f'<rect x="66" y="76" width="28" height="26" rx="3" fill="{GLASS}" stroke="{INK}" stroke-width="2.5"/>'
+    b += f'<line x1="72" y1="82" x2="88" y2="82" stroke="{ORANGE}" stroke-width="3" stroke-linecap="round"/>'
+    return svg(b)
+
+
+BBQ_DRAW = {'kettle': bbq_kettle(), 'kamado': bbq_kamado(), 'pellet': bbq_pellet(), 'smoker': bbq_smoker()}
+for n in range(1, 7):
+    BBQ_DRAW[f'gas{n}'] = bbq_gas(n)
+for n in (1, 2):
+    BBQ_DRAW[f'portable{n}'] = bbq_portable(n)
+
 
 SERVICES = [
     # id, key, name, price, time, how to spot it
@@ -114,6 +242,8 @@ SERVICES = [
      'Freestanding, hob on top. Grill and oven on the left, tall oven on the right. Hob clean included.'),
     (11, 'range4', 'Range cooker, 4 doors', 200, 'about 4 hours',
      'Freestanding, hob on top. Grill and oven on the left, two more ovens on the right. Hob clean included.'),
+    (12, 'premium', 'Premium range cooker', 250, 'about 4 hours',
+     'Wolf, Mercury, Falcon, La Cornue, Lacanche, Officine Gullo, ILVE, Steel, Viking and similar. Any number of doors. Hob clean included.'),
 ]
 
 
@@ -129,7 +259,19 @@ def card(s):
 
 
 built = '\n'.join(card(s) for s in SERVICES[:5])
-ranges = '\n'.join(card(s) for s in SERVICES[5:])
+ranges = '\n'.join(card(s) for s in SERVICES[5:8])
+premium = '\n'.join(card(s) for s in SERVICES[8:])
+
+import json, sys
+sys.path.insert(0, '.')
+import bbq_data
+BBQ_JSON = json.dumps({
+    'bands': {k: {'label': v[0], 'price': v[1], 'service': v[2]} for k, v in bbq_data.BANDS.items()},
+    'gasBand': bbq_data.GAS_BAND,
+    'models': bbq_data.M,
+    'otherBrands': bbq_data.OTHER_BRANDS,
+    'pics': BBQ_DRAW,
+}, separators=(',', ':')).replace('</', '<\\/')
 
 CSS = '''    <style>
       .book-main{max-width:1080px;margin:0 auto;padding:32px 16px 60px;font-family:Montserrat,Arial,sans-serif;color:#000}
@@ -188,12 +330,291 @@ CSS = '''    <style>
         #step2.sheet-open .book-frame iframe{height:100%}
         body.sheet-lock{overflow:hidden}
       }
+      .what-tabs{display:flex;justify-content:center;gap:12px;margin:0 0 28px}
+      .what-tabs button{font-family:inherit;font-size:17px;font-weight:700;background:#fff;color:#000;border:1px solid #fe5b26;border-radius:10px;padding:.85rem 1.6rem;cursor:pointer}
+      .what-tabs button[aria-selected=true]{background:#fe5b26}
+      #bbq{text-align:center;max-width:760px;margin:0 auto}
+      #bbq[hidden],#step1[hidden]{display:none}
+      .finder{background:#fff;border:1px solid #fdd1ad;border-radius:10px;padding:20px;text-align:left;margin:0 0 22px}
+      .finder label{display:block;font-weight:700;margin:0 0 8px}
+      .finder input,.finder select{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;color:#000;background:#fff;border:1px solid #000;border-radius:10px;padding:.8rem .9rem}
+      .finder input:focus,.finder select:focus{outline:2px solid #fe5b26;outline-offset:1px}
+      .finder-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .finder-or{text-align:center;color:#333;margin:16px 0 12px;font-size:15px}
+      .bbq-results{list-style:none;margin:8px 0 0;padding:0;border:1px solid #fdd1ad;border-radius:10px;max-height:280px;overflow:auto}
+      .bbq-results:empty{display:none}
+      .bbq-results li button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #feebdb;padding:.75rem .9rem;font-family:inherit;font-size:15px;color:#000;cursor:pointer}
+      .bbq-results li button:hover,.bbq-results li button:focus{background:#feebdb;outline:none}
+      .bbq-results li button span{color:#fe5b26;font-weight:700;white-space:nowrap}
+      .bbq-results .none{padding:.75rem .9rem;color:#333;font-size:15px}
+      .bbq-pick{display:grid;grid-template-columns:repeat(3,minmax(0,160px));justify-content:center;gap:10px;margin:10px 0 4px}
+      .bbq-pick button{font-family:inherit;font-size:15px;font-weight:700;background:#fff;color:#000;border:1px solid #fdd1ad;border-radius:10px;padding:.65rem 1rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+      .bbq-pick button svg{width:74px;height:65px}
+      .bbq-pick button[aria-pressed=true],.bbq-pick button:hover{border-color:#fe5b26;box-shadow:0 3px 0 #fe5b26}
+      .bbq-pick.bbq-burners{grid-template-columns:repeat(6,56px)}
+      .bbq-burners button{padding:.7rem 0}
+      .bbq-result{background:#fff;border:1px solid #fe5b26;border-radius:10px;padding:20px;margin:0 0 22px}
+      .bbq-result .oven-pic{margin:0 auto 6px;max-width:170px}
+      .bbq-result h3{margin:4px 0 2px;font-size:20px}
+      .bbq-result .bbq-meta{color:#333;margin:0 0 4px}
+      .bbq-result .oven-price{display:block}
+      .bbq-note{font-size:14px;color:#333;line-height:1.5;margin:0 auto 14px;max-width:460px}
+      .bbq-book{display:inline-block;background:#fe5b26;color:#000;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
+      .bbq-again{display:block;margin:12px auto 0;background:none;border:0;color:#000;text-decoration:underline;font-family:inherit;font-size:15px;cursor:pointer}
+      .hidden{display:none!important}
+      @media (max-width:767px){
+        .what-tabs button{font-size:16px;padding:.8rem 1.1rem}
+        .finder{padding:16px}
+        .finder-row{grid-template-columns:1fr}
+        .bbq-pick button svg{width:60px;height:53px}
+        .bbq-pick{grid-template-columns:repeat(2,minmax(0,150px))}
+        .bbq-pick.bbq-burners{grid-template-columns:repeat(3,64px)}
+      }
       .book-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
       .book-help div{background:#feebdb;border-radius:10px;padding:20px}
       .book-help h2{font-size:19px;margin:0 0 8px}
       .book-help p{margin:0;line-height:1.55;color:#333}
       .book-help a{color:#fe5b26;font-weight:700}
     </style>'''
+
+SCRIPT = r'''        <script>
+        (function () {
+          var BASE = 'https://ovenbbqrevive.trafft.com/booking?service=';
+          var WA = 'https://wa.me/447592463745?text=';
+          var step1 = document.getElementById('step1');
+          var bbq = document.getElementById('bbq');
+          var step2 = document.getElementById('step2');
+          var frame = document.getElementById('booking-frame');
+          var phone = window.matchMedia('(max-width: 767px)');
+          var tabs = document.querySelectorAll('.what-tabs button');
+          var active = step1, current = null;
+
+          // ---------- switching between "An oven" and "A barbecue" ----------
+          function showTab(id) {
+            active = document.getElementById(id);
+            step1.hidden = id !== 'step1';
+            bbq.hidden = id !== 'bbq';
+            tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'); });
+          }
+          tabs.forEach(function (t) { t.addEventListener('click', function () { showTab(t.dataset.tab); }); });
+
+          // ---------- booking step (Trafft) ----------
+          function open(item) {
+            current = item.focusEl || null;
+            step2.querySelector('.chosen-name').textContent = item.name;
+            step2.querySelector('.chosen-price').textContent = item.price;
+            step2.querySelector('.sheet-name').textContent = item.name;
+            step2.querySelector('.sheet-price').textContent = item.price;
+            step2.querySelector('.chosen-pic').innerHTML = item.pic;
+            frame.src = BASE + item.service;
+            step2.hidden = false;
+            if (phone.matches) {
+              step2.classList.add('sheet-open');
+              document.body.classList.add('sheet-lock');
+            } else {
+              active.hidden = true;
+              document.querySelector('.what-tabs').classList.add('hidden');
+              step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            try { history.pushState({ service: item.service }, '', '#' + item.key); } catch (e) {}
+          }
+
+          function close(fromHistory) {
+            step2.hidden = true;
+            step2.classList.remove('sheet-open');
+            document.body.classList.remove('sheet-lock');
+            document.querySelector('.what-tabs').classList.remove('hidden');
+            active.hidden = false;
+            frame.src = 'about:blank';
+            if (current) current.focus({ preventScroll: true });
+            active.scrollIntoView({ block: 'start' });
+            if (!fromHistory) { try { history.pushState(null, '', location.pathname); } catch (e) {} }
+          }
+
+          function ovenItem(card) {
+            return { service: card.dataset.service, name: card.dataset.name, price: '£' + card.dataset.price,
+                     key: card.dataset.key, pic: card.querySelector('.oven-pic').innerHTML, focusEl: card };
+          }
+          document.querySelectorAll('.oven-card').forEach(function (card) {
+            card.addEventListener('click', function () { open(ovenItem(card)); });
+          });
+          document.querySelectorAll('[data-change]').forEach(function (b) {
+            b.addEventListener('click', function () { close(false); });
+          });
+          window.addEventListener('popstate', function () { if (!step2.hidden) close(true); });
+
+          // ---------- barbecue finder ----------
+          var D = __BBQ__;
+          var TYPE_NAME = { gas: 'Gas barbecue', portable: 'Portable gas barbecue', kettle: 'Charcoal kettle',
+                            kamado: 'Egg / kamado', pellet: 'Pellet grill', smoker: 'Smoker' };
+          var search = document.getElementById('bbq-search');
+          var results = document.getElementById('bbq-results');
+          var brandSel = document.getElementById('bbq-brand');
+          var modelSel = document.getElementById('bbq-model');
+          var box = document.getElementById('bbq-result');
+          var finder = document.getElementById('bbq-finder');
+          var unsure = document.getElementById('bbq-unsure');
+          var burnerWrap = document.getElementById('bbq-burner-wrap');
+          var burnerBox = document.getElementById('bbq-burners');
+          var chosenBrand = '';
+
+          function picFor(type, burners) {
+            if (type === 'gas') return D.pics['gas' + Math.min(burners || 3, 6)];
+            if (type === 'portable') return D.pics['portable' + Math.min(burners || 1, 2)];
+            return D.pics[type];
+          }
+          function label(m) { return m.brand + ' ' + m.model; }
+          function meta(m) {
+            var t = TYPE_NAME[m.type] || '';
+            return m.burners ? t + ' · ' + m.burners + (m.burners === 1 ? ' burner' : ' burners') : t;
+          }
+          function norm(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+
+          // dropdowns
+          var brands = [];
+          D.models.forEach(function (m) { if (brands.indexOf(m.brand) < 0) brands.push(m.brand); });
+          brands.sort();
+          brands.concat(['—']).concat(D.otherBrands.slice().sort()).concat(['Other make']).forEach(function (b) {
+            var o = document.createElement('option');
+            o.textContent = b; o.value = b;
+            if (b === '—') { o.disabled = true; o.textContent = '──────────'; }
+            brandSel.appendChild(o);
+          });
+          brandSel.addEventListener('change', function () {
+            var b = brandSel.value;
+            modelSel.innerHTML = '<option value="">Model</option>';
+            var list = D.models.filter(function (m) { return m.brand === b; });
+            list.forEach(function (m) {
+              var o = document.createElement('option');
+              o.value = D.models.indexOf(m); o.textContent = m.model;
+              modelSel.appendChild(o);
+            });
+            var o = document.createElement('option');
+            o.value = 'other'; o.textContent = list.length ? 'My model isn\'t listed' : 'Choose what it looks like';
+            modelSel.appendChild(o);
+            modelSel.disabled = !b;
+            if (b && !list.length) { chosenBrand = b === 'Other make' ? '' : b; goUnsure(); }
+          });
+          modelSel.addEventListener('change', function () {
+            if (modelSel.value === 'other') { chosenBrand = brandSel.value === 'Other make' ? '' : brandSel.value; goUnsure(); return; }
+            if (modelSel.value !== '') show(D.models[+modelSel.value]);
+          });
+
+          // typing search: matches make, model or both, ignoring spaces and dashes
+          search.addEventListener('input', function () {
+            var q = norm(search.value);
+            results.innerHTML = '';
+            if (q.length < 2) return;
+            var words = search.value.toLowerCase().split(/\s+/).map(norm).filter(Boolean);
+            var hits = D.models.filter(function (m) {
+              var hay = norm(m.brand + m.model);
+              return words.every(function (w) { return hay.indexOf(w) >= 0; });
+            }).slice(0, 30);
+            hits.forEach(function (m) {
+              var li = document.createElement('li'), b = document.createElement('button');
+              b.type = 'button';
+              b.innerHTML = '<em style="font-style:normal"></em><span></span>';
+              b.firstChild.textContent = label(m) + (m.burners ? ' (' + m.burners + ' burner' + (m.burners > 1 ? 's' : '') + ')' : '');
+              b.lastChild.textContent = '£' + priceOf(m);
+              b.addEventListener('click', function () { show(m); });
+              li.appendChild(b); results.appendChild(li);
+            });
+            var other = D.otherBrands.filter(function (b) { return words.some(function (w) { return norm(b).indexOf(w) === 0; }); });
+            if (!hits.length) {
+              var li = document.createElement('li'); li.className = 'none';
+              li.textContent = other.length ? 'We price ' + other[0] + ' barbecues by type and size. Tap below to choose yours.' :
+                                              'No match yet. Try just the make (e.g. Weber), or choose what it looks like below.';
+              results.appendChild(li);
+              if (other.length) chosenBrand = other[0];
+            }
+          });
+
+          function priceOf(m) { return m.price || D.bands[m.band].price; }
+
+          function show(m, estimateOnly) {
+            var band = D.bands[m.band];
+            document.getElementById('bbq-pic').innerHTML = picFor(m.type, m.burners);
+            document.getElementById('bbq-name').textContent = m.model ? label(m) : (m.brand ? m.brand + ' ' : '') + TYPE_NAME[m.type];
+            document.getElementById('bbq-meta').textContent = meta(m);
+            document.getElementById('bbq-price').textContent = '£' + priceOf(m);
+            document.getElementById('bbq-note').textContent = estimateOnly ?
+              'This is our usual price for this type and size. We\'ll confirm it when we see your barbecue, before we start. Nothing changes without your OK.' :
+              'Includes a full strip-down: grills, burners, flavourisers and drip tray in our hot dip tank, and the hood and firebox degreased by hand.';
+            var bookBtn = document.getElementById('bbq-book');
+            var name = m.model ? label(m) : (m.brand ? m.brand + ' ' : '') + TYPE_NAME[m.type] + (m.burners ? ' (' + m.burners + ' burners)' : '');
+            if (band.service) {
+              bookBtn.href = '#';
+              bookBtn.textContent = 'Book this clean';
+              bookBtn.onclick = function (e) {
+                e.preventDefault();
+                open({ service: band.service, name: name, price: '£' + priceOf(m), key: 'bbq', pic: picFor(m.type, m.burners), focusEl: bookBtn });
+              };
+            } else {
+              bookBtn.onclick = null;
+              bookBtn.textContent = 'Book this clean on WhatsApp';
+              bookBtn.href = WA + encodeURIComponent('Hi, I\'d like to book a barbecue clean. It\'s a ' + name + ' (£' + priceOf(m) + ' on your website).');
+            }
+            results.innerHTML = '';
+            finder.classList.add('hidden');
+            unsure.classList.add('hidden');
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+
+          function reset() {
+            box.classList.add('hidden');
+            finder.classList.remove('hidden');
+            unsure.classList.remove('hidden');
+            burnerWrap.classList.add('hidden');
+            search.value = ''; results.innerHTML = '';
+            brandSel.value = ''; modelSel.innerHTML = '<option value="">Model</option>'; modelSel.disabled = true;
+            chosenBrand = '';
+            document.querySelectorAll('#bbq-types button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            finder.scrollIntoView({ block: 'start' });
+          }
+          document.getElementById('bbq-again').addEventListener('click', reset);
+
+          function goUnsure() { unsure.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+          // "can't find yours": pick the type, and the burners for gas
+          var BAND_BY_TYPE = { kettle: 'small', kamado: 'medium', pellet: 'three', smoker: 'medium' };
+          document.querySelectorAll('#bbq-types button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              document.querySelectorAll('#bbq-types button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+              var type = btn.dataset.type;
+              if (type === 'gas' || type === 'portable') {
+                var max = type === 'gas' ? 6 : 2;
+                burnerBox.innerHTML = '';
+                for (var n = 1; n <= max; n++) {
+                  (function (n) {
+                    var b = document.createElement('button');
+                    b.type = 'button'; b.textContent = n === 6 ? '6+' : n;
+                    b.addEventListener('click', function () {
+                      show({ brand: chosenBrand, type: type, burners: n, band: D.gasBand[n] }, true);
+                    });
+                    burnerBox.appendChild(b);
+                  })(n);
+                }
+                burnerWrap.classList.remove('hidden');
+              } else {
+                burnerWrap.classList.add('hidden');
+                show({ brand: chosenBrand, type: type, burners: null, band: BAND_BY_TYPE[type] }, true);
+              }
+            });
+          });
+
+          // links like /book#bbq open the barbecue tab, /book#double opens that oven
+          var h = location.hash.slice(1);
+          if (h === 'bbq' || h === 'barbecue') showTab('bbq');
+          else {
+            var pre = h && document.querySelector('.oven-card[data-key="' + h + '"]');
+            if (pre) open(ovenItem(pre));
+          }
+        })();
+        </script>
+'''.replace('__BBQ__', BBQ_JSON)
+pic_gas, pic_portable, pic_kettle = BBQ_DRAW['gas3'], BBQ_DRAW['portable1'], BBQ_DRAW['kettle']
+pic_kamado, pic_pellet, pic_smoker = BBQ_DRAW['kamado'], BBQ_DRAW['pellet'], BBQ_DRAW['smoker']
 
 MAIN = f'''        <main class="book-main">
             <h1>Book your oven clean online</h1>
@@ -204,6 +625,11 @@ MAIN = f'''        <main class="book-main">
                 <li>Cash or card on the day</li>
                 <li>Over 190 five-star reviews</li>
             </ul>
+
+            <div class="what-tabs" role="tablist" aria-label="What needs cleaning?">
+                <button type="button" role="tab" aria-selected="true" data-tab="step1">An oven</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="bbq">A barbecue</button>
+            </div>
 
             <section id="step1" aria-labelledby="step1-title">
                 <span class="step-label">STEP 1 OF 2</span>
@@ -220,6 +646,11 @@ MAIN = f'''        <main class="book-main">
 {ranges}
                 </div>
 
+                <p class="oven-group">Premium range cookers</p>
+                <div class="oven-grid">
+{premium}
+                </div>
+
                 <div class="not-sure">
                     <h3>Not sure which one you've got?</h3>
                     <ul>
@@ -229,6 +660,51 @@ MAIN = f'''        <main class="book-main">
                         <li><strong>Hob or extractor?</strong> You can add those on the next step.</li>
                     </ul>
                     <a class="wa" href="https://wa.me/447592463745?text=Hi%2C%20here%27s%20a%20photo%20of%20my%20oven.%20Which%20one%20should%20I%20book%3F">Still not sure? WhatsApp us a photo</a>
+                </div>
+            </section>
+
+            <section id="bbq" hidden aria-labelledby="bbq-title">
+                <span class="step-label">STEP 1 OF 2</span>
+                <h2 id="bbq-title">Find your barbecue</h2>
+                <p class="step-sub">The make and model are usually on the lid, the front panel or a sticker on the back.</p>
+
+                <div class="finder" id="bbq-finder">
+                    <label for="bbq-search">Type your make or model</label>
+                    <input id="bbq-search" type="search" autocomplete="off" placeholder="e.g. Weber Spirit E-310">
+                    <ul class="bbq-results" id="bbq-results"></ul>
+                    <p class="finder-or">or pick it from the lists</p>
+                    <div class="finder-row">
+                        <select id="bbq-brand" aria-label="Make"><option value="">Make</option></select>
+                        <select id="bbq-model" aria-label="Model" disabled><option value="">Model</option></select>
+                    </div>
+                </div>
+
+                <div class="bbq-result hidden" id="bbq-result" aria-live="polite">
+                    <span class="oven-pic" id="bbq-pic"></span>
+                    <h3 id="bbq-name"></h3>
+                    <p class="bbq-meta" id="bbq-meta"></p>
+                    <span class="oven-price" id="bbq-price"></span>
+                    <p class="bbq-note" id="bbq-note"></p>
+                    <a class="bbq-book" id="bbq-book" href="#">Book this clean</a>
+                    <button type="button" class="bbq-again" id="bbq-again">Not the right one? Start again</button>
+                </div>
+
+                <div class="not-sure" id="bbq-unsure">
+                    <h3>Can't find yours?</h3>
+                    <p style="margin:0 0 6px">Tap the one that looks most like it.</p>
+                    <div class="bbq-pick" id="bbq-types">
+                        <button type="button" data-type="gas" aria-pressed="false">{pic_gas}Gas barbecue</button>
+                        <button type="button" data-type="portable" aria-pressed="false">{pic_portable}Small portable gas</button>
+                        <button type="button" data-type="kettle" aria-pressed="false">{pic_kettle}Charcoal kettle</button>
+                        <button type="button" data-type="kamado" aria-pressed="false">{pic_kamado}Egg / kamado</button>
+                        <button type="button" data-type="pellet" aria-pressed="false">{pic_pellet}Pellet grill</button>
+                        <button type="button" data-type="smoker" aria-pressed="false">{pic_smoker}Smoker</button>
+                    </div>
+                    <div class="hidden" id="bbq-burner-wrap">
+                        <p style="margin:12px 0 4px;font-weight:700">How many burners? Count the knobs on the front (not the side burner).</p>
+                        <div class="bbq-pick bbq-burners" id="bbq-burners"></div>
+                    </div>
+                    <a class="wa" href="https://wa.me/447592463745?text=Hi%2C%20here%27s%20a%20photo%20of%20my%20barbecue.%20Could%20you%20give%20me%20a%20price%20to%20clean%20it%3F">Or WhatsApp us a photo for a price</a>
                 </div>
             </section>
 
@@ -251,8 +727,8 @@ MAIN = f'''        <main class="book-main">
 
             <div class="book-help">
                 <div>
-                    <h2>Barbecue cleaning or repairs?</h2>
-                    <p>Barbecues vary a lot, so we price them by make and model. Text a photo to <a href="tel:+447592463745">07592 463745</a> or <a href="contactus">send us a message</a> and we'll quote you the same day.</p>
+                    <h2>Barbecue repairs?</h2>
+                    <p>For repairs, text a photo to <a href="tel:+447592463745">07592 463745</a> or <a href="contactus">send us a message</a> and we'll quote you the same day.</p>
                 </div>
                 <div>
                     <h2>Oven not working?</h2>
@@ -264,60 +740,7 @@ MAIN = f'''        <main class="book-main">
                 </div>
             </div>
         </main>
-        <script>
-        (function () {{
-          var BASE = 'https://ovenbbqrevive.trafft.com/booking?service=';
-          var step1 = document.getElementById('step1');
-          var step2 = document.getElementById('step2');
-          var frame = document.getElementById('booking-frame');
-          var phone = window.matchMedia('(max-width: 767px)');
-          var current = null;
-
-          function open(card) {{
-            current = card;
-            var name = card.dataset.name, price = '£' + card.dataset.price;
-            step2.querySelector('.chosen-name').textContent = name;
-            step2.querySelector('.chosen-price').textContent = price;
-            step2.querySelector('.sheet-name').textContent = name;
-            step2.querySelector('.sheet-price').textContent = price;
-            step2.querySelector('.chosen-pic').innerHTML = card.querySelector('.oven-pic').innerHTML;
-            frame.src = BASE + card.dataset.service;
-            step2.hidden = false;
-            if (phone.matches) {{
-              step2.classList.add('sheet-open');
-              document.body.classList.add('sheet-lock');
-            }} else {{
-              step1.hidden = true;
-              step2.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-            }}
-            try {{ history.pushState({{ service: card.dataset.service }}, '', '#' + card.dataset.key); }} catch (e) {{}}
-          }}
-
-          function close(fromHistory) {{
-            step2.hidden = true;
-            step2.classList.remove('sheet-open');
-            document.body.classList.remove('sheet-lock');
-            step1.hidden = false;
-            frame.src = 'about:blank';
-            if (current) current.focus({{ preventScroll: true }});
-            step1.scrollIntoView({{ block: 'start' }});
-            if (!fromHistory) {{ try {{ history.pushState(null, '', location.pathname); }} catch (e) {{}} }}
-          }}
-
-          document.querySelectorAll('.oven-card').forEach(function (card) {{
-            card.addEventListener('click', function () {{ open(card); }});
-          }});
-          document.querySelectorAll('[data-change]').forEach(function (b) {{
-            b.addEventListener('click', function () {{ close(false); }});
-          }});
-          // the phone's back button closes the booking step instead of leaving the page
-          window.addEventListener('popstate', function () {{ if (!step2.hidden) close(true); }});
-          // open straight to an oven if the link has one, e.g. /book#double
-          var pre = location.hash && document.querySelector('.oven-card[data-key="' + location.hash.slice(1) + '"]');
-          if (pre) open(pre);
-        }})();
-        </script>
-'''
+{SCRIPT}'''
 
 s = open('book.html').read()
 s = re.sub(r'    <style>.*?</style>', lambda m: CSS, s, count=1, flags=re.S)
