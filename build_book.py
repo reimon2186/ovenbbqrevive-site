@@ -8,46 +8,51 @@ PEACH = '#fdd1ad'
 ORANGE = '#fe5b26'
 
 
-def door(x, y, w, h, num=None):
+def door(x, y, w, h, num=None, grill=False):
+    """Oven door: white door, orange handle bar, peach glass. grill=True draws grill bars instead of glass."""
     s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
-         f'<line x1="{x+8}" y1="{y+7}" x2="{x+w-8}" y2="{y+7}" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>'
-         f'<rect x="{x+8}" y="{y+14}" width="{w-16}" height="{max(h-22, 6)}" rx="3" fill="{GLASS}"/>')
+         f'<line x1="{x+8}" y1="{y+7}" x2="{x+w-8}" y2="{y+7}" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>')
+    gy, gh = y + 14, max(h - 21, 5)
+    s += f'<rect x="{x+7}" y="{gy}" width="{w-14}" height="{gh}" rx="3" fill="{GLASS}"/>'
+    if False and grill:
+        for i in range(1, 4):
+            lx = x + 7 + (w - 14) * i / 4
+            s += f'<line x1="{lx:.1f}" y1="{gy+3}" x2="{lx:.1f}" y2="{gy+gh-3}" stroke="{ORANGE}" stroke-width="1.5" stroke-opacity=".55"/>'
     if num is not None:
-        cx, cy = x + w - 10, y + h - 10
-        s += (f'<circle cx="{cx}" cy="{cy}" r="8" fill="{ORANGE}"/>'
+        cx, cy = x + w - 10, y + h - 9
+        s += (f'<circle cx="{cx}" cy="{cy}" r="7.5" fill="{ORANGE}"/>'
               f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">{num}</text>')
     return s
-
-
-def controls(x, y, w):
-    """Control strip with two knobs and a small display."""
-    return (f'<circle cx="{x+12}" cy="{y}" r="3.5" fill="{INK}"/>'
-            f'<circle cx="{x+w-12}" cy="{y}" r="3.5" fill="{INK}"/>'
-            f'<rect x="{x+w/2-11}" y="{y-4}" width="22" height="8" rx="2" fill="{INK}"/>')
 
 
 def cabinet(x, y, w, h):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#fff" stroke="{INK}" stroke-width="3"/>'
 
 
-def builtin_single(x, y, w, h):
-    return cabinet(x, y, w, h) + controls(x, y + 11, w) + door(x + 7, y + 22, w - 14, h - 29)
+def knob_strip(x, y, w):
+    """Ordinary oven controls: two knobs and a small clock."""
+    return (f'<circle cx="{x+13}" cy="{y}" r="4" fill="{INK}"/>'
+            f'<circle cx="{x+w-13}" cy="{y}" r="4" fill="{INK}"/>'
+            f'<rect x="{x+w/2-11}" y="{y-4}" width="22" height="8" rx="2" fill="{INK}"/>')
 
 
-def keypad(x, y):
-    s = f'<rect x="{x}" y="{y}" width="20" height="10" rx="2" fill="{INK}"/>'
-    for r in range(3):
-        for c in range(2):
-            s += f'<rect x="{x+2+c*9}" y="{y+15+r*8}" width="7" height="5" rx="1" fill="{PEACH}"/>'
+def touch_strip(x, y, w):
+    """Combi microwave controls: a wide display and a row of touch buttons, no knobs."""
+    n = 3 if w >= 95 else 2
+    dw = min(34, w - 2 * (9 + n * 8) - 6)
+    s = f'<rect x="{x+w/2-dw/2}" y="{y-5}" width="{dw}" height="10" rx="2" fill="{INK}"/>'
+    for i in range(n):
+        s += f'<rect x="{x+9+i*8}" y="{y-3}" width="6" height="6" rx="1" fill="{PEACH}" stroke="{INK}" stroke-width="1"/>'
+        s += f'<rect x="{x+w-9-n*8+2+i*8}" y="{y-3}" width="6" height="6" rx="1" fill="{PEACH}" stroke="{INK}" stroke-width="1"/>'
     return s
 
 
+def builtin_single(x, y, w, h):
+    return cabinet(x, y, w, h) + knob_strip(x, y + 11, w) + door(x + 7, y + 22, w - 14, h - 29)
+
+
 def combi(x, y, w, h):
-    return (cabinet(x, y, w, h)
-            + f'<rect x="{x+7}" y="{y+7}" width="{w-40}" height="{h-14}" rx="4" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
-            + f'<rect x="{x+13}" y="{y+13}" width="{w-52}" height="{h-26}" rx="3" fill="{GLASS}"/>'
-            + f'<line x1="{x+w-38}" y1="{y+12}" x2="{x+w-38}" y2="{y+h-12}" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>'
-            + keypad(x + w - 28, y + 9))
+    return cabinet(x, y, w, h) + touch_strip(x, y + 11, w) + door(x + 7, y + 22, w - 14, h - 29)
 
 
 def svg(body):
@@ -56,7 +61,6 @@ def svg(body):
 
 def range_cooker(doors):
     body = ''
-    # hob top in perspective
     body += f'<path d="M14 30 L146 30 L136 16 L24 16 Z" fill="{GLASS}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
     for cx in (42, 66, 94, 118):
         body += f'<ellipse cx="{cx}" cy="23" rx="8" ry="3.5" fill="none" stroke="{INK}" stroke-width="2"/>'
@@ -65,20 +69,28 @@ def range_cooker(doors):
         body += f'<circle cx="{kx}" cy="39" r="3.2" fill="{INK}"/>'
     body += f'<rect x="16" y="128" width="10" height="6" fill="{INK}"/><rect x="134" y="128" width="10" height="6" fill="{INK}"/>'
     if doors == 2:
-        body += door(17, 48, 76, 74, 1) + door(98, 48, 45, 74, 2)
+        body += door(17, 48, 60, 74, 1) + door(82, 48, 61, 74, 2)
     elif doors == 3:
-        body += door(17, 48, 76, 74, 1) + door(98, 48, 45, 30, 2) + door(98, 82, 45, 40, 3)
+        # left: grill on top, oven below; right: tall fan oven
+        body += door(17, 48, 60, 26, 1, grill=True) + door(17, 78, 60, 44, 2) + door(82, 48, 61, 74, 3)
     else:
-        body += door(17, 48, 76, 28, 1) + door(17, 80, 76, 42, 2) + door(98, 48, 45, 30, 3) + door(98, 82, 45, 40, 4)
+        # left: grill on top, oven below; right: top oven, fan oven below
+        body += (door(17, 48, 60, 26, 1, grill=True) + door(17, 78, 60, 44, 2)
+                 + door(82, 48, 61, 26, 3) + door(82, 78, 61, 44, 4))
     return svg(body)
 
 
 DRAW = {
-    'single': svg(builtin_single(40, 10, 80, 122)),
-    'double': svg(cabinet(40, 6, 80, 130) + controls(40, 17, 80) + door(47, 28, 66, 34) + door(47, 66, 66, 64)),
-    'two_singles': svg(builtin_single(40, 4, 80, 64) + builtin_single(40, 72, 80, 64)),
-    'combi': svg(combi(22, 38, 116, 66)),
-    'single_combi': svg(combi(34, 4, 92, 48) + builtin_single(40, 56, 80, 80)),
+    # built-in single: about 60 x 60 cm, so drawn near square
+    'single': svg(builtin_single(30, 22, 100, 96)),
+    # double: about 60 x 90 cm, small top oven/grill, bigger oven below, one set of controls
+    'double': svg(cabinet(40, 6, 84, 128) + knob_strip(40, 17, 84) + door(47, 28, 70, 36, grill=True) + door(47, 68, 70, 60)),
+    # two separate singles stacked, each with its own controls
+    'two_singles': svg(builtin_single(48, 4, 64, 64) + builtin_single(48, 72, 64, 64)),
+    # compact combi (NEFF style): about 60 x 45 cm, wider than tall, touch controls
+    'combi': svg(combi(26, 32, 108, 78)),
+    # combi above a single, same width
+    'single_combi': svg(combi(42, 4, 76, 57) + builtin_single(42, 64, 76, 72)),
     'range2': range_cooker(2),
     'range3': range_cooker(3),
     'range4': range_cooker(4),
@@ -93,15 +105,15 @@ SERVICES = [
     (6, 'two_singles', 'Two single ovens', 130, 'about 2½ hours',
      'Two separate full-size ovens, each with its own controls. Stacked or side by side.'),
     (7, 'combi', 'Combi microwave oven', 65, 'about 1 hour',
-     'A smaller oven that is also a microwave. It has microwave buttons and often a turntable.'),
+     'Shorter than a normal oven (wider than it is tall). Oven and microwave in one, with touch buttons instead of knobs.'),
     (8, 'single_combi', 'Single oven + combi microwave', 120, 'about 2 hours',
-     'A combi microwave (with microwave buttons) above a full-size oven. Two separate appliances.'),
+     'A short combi microwave stacked above a normal oven. Two appliances, each with its own controls.'),
     (9, 'range2', 'Range cooker, 2 doors', 150, 'about 3 hours',
-     'Freestanding wide cooker, hob on top, 2 oven doors. Hob clean included.'),
+     'Freestanding, hob on top. Two ovens side by side. Hob clean included.'),
     (10, 'range3', 'Range cooker, 3 doors', 175, 'about 3½ hours',
-     'Freestanding wide cooker, hob on top, 3 oven doors. Hob clean included.'),
+     'Freestanding, hob on top. Grill and oven on the left, tall oven on the right. Hob clean included.'),
     (11, 'range4', 'Range cooker, 4 doors', 200, 'about 4 hours',
-     'Freestanding wide cooker, hob on top, 4 oven doors. Hob clean included.'),
+     'Freestanding, hob on top. Grill and oven on the left, two more ovens on the right. Hob clean included.'),
 ]
 
 
@@ -211,9 +223,9 @@ MAIN = f'''        <main class="book-main">
                 <div class="not-sure">
                     <h3>Not sure which one you've got?</h3>
                     <ul>
-                        <li><strong>Double oven or single + combi?</strong> If the top part has microwave buttons or a turntable, it's a <strong>single oven + combi microwave</strong>. If both doors share one control panel, it's a <strong>double oven</strong>.</li>
+                        <li><strong>Double oven or single + combi?</strong> If there are two control panels (one on each part), it's a <strong>single oven + combi microwave</strong>. If one control panel works both doors, it's a <strong>double oven</strong>.</li>
                         <li><strong>Double oven or range cooker?</strong> A range cooker stands on its own, is wider (usually 90 to 110cm) and has the hob on top. A double oven is fitted into your kitchen units.</li>
-                        <li><strong>Range cooker:</strong> count the oven doors on the front. Don't count a storage drawer at the bottom.</li>
+                        <li><strong>Range cooker:</strong> count the oven doors on the front, including the grill door. Don't count a storage drawer at the bottom.</li>
                         <li><strong>Hob or extractor?</strong> You can add those on the next step.</li>
                     </ul>
                     <a class="wa" href="https://wa.me/447592463745?text=Hi%2C%20here%27s%20a%20photo%20of%20my%20oven.%20Which%20one%20should%20I%20book%3F">Still not sure? WhatsApp us a photo</a>
