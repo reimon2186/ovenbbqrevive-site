@@ -12,7 +12,15 @@ BANDS = {
     'three':  ('Large barbecue (3 burners)',   120, None),
     'four':   ('Large barbecue (4 burners)',   150, None),
     'xl':     ('Extra-large barbecue (5-6 burners)', 180, None),
+    'kettle': ('Charcoal kettle',              70,  None),
+    'kamado': ('Ceramic kamado / egg',         65,  None),
+    'budget': ('Budget gas barbecue',          85,  None),
+    'bi4':    ('Built-in, up to 4 burners',    150, None),
+    'bi5':    ('Built-in, 5 burners',          175, None),
+    'bi6':    ('Built-in, 6 burners',          200, None),
 }
+
+BUILTIN_BAND = {1: 'bi4', 2: 'bi4', 3: 'bi4', 4: 'bi4', 5: 'bi5', 6: 'bi6'}
 
 # what a gas barbecue costs by burner count, used for "other model" too
 GAS_BAND = {1: 'small', 2: 'medium', 3: 'three', 4: 'four', 5: 'xl', 6: 'xl'}
@@ -27,6 +35,10 @@ def gas(brand, names, burners, typ='gas'):
 
 
 def other(brand, names, typ, band):
+    if typ == 'kettle':
+        band = 'kettle'
+    if typ == 'kamado':
+        band = 'kamado'
     for n in names.split('|'):
         M.append(dict(brand=brand, model=n.strip(), type=typ, burners=None, band=band))
 
@@ -93,6 +105,36 @@ other('Everdure', 'Cube | Hub', 'kettle', 'small')
 gas('Everdure', 'Force', 2)
 gas('Everdure', 'Furnace', 3)
 
+def builtin(brand, names, burners):
+    for n in names.split('|'):
+        M.append(dict(brand=brand, model=n.strip(), type='builtin', burners=burners, band=BUILTIN_BAND[burners]))
+
+
+# ---- Built-in (outdoor kitchen) stainless barbecues
+builtin('Beefeater', 'Signature 2000E 4 burner built-in | Signature 2000ES 4 burner built-in | Signature 3000E 4 burner built-in | Signature 3000S 4 burner built-in | 1100S 4 burner built-in | 1100E 4 burner built-in | 1200S 4 burner built-in | 1200E 4 burner built-in | 1500 Series 4 burner built-in | 7000 Classic 4 burner built-in | 7000 Premium 4 burner built-in | 1200E 3 burner built-in | 1200S 3 burner built-in', 4)
+builtin('Beefeater', 'Signature 2000E 5 burner built-in | Signature 2000ES 5 burner built-in | Signature 3000E 5 burner built-in | Signature 3000S 5 burner built-in | Signature SL4000 5 burner built-in | 1100S 5 burner built-in | 1100E 5 burner built-in | 1200S 5 burner built-in | 1200E 5 burner built-in | 1500 Series 5 burner built-in | 1600S 5 burner built-in | 7000 Classic 5 burner built-in | 7000 Premium 5 burner built-in', 5)
+builtin('Beefeater', 'Signature ProLine 6 burner built-in', 6)
+builtin('Napoleon', 'Built-in 500 Series 32 (BI32) | Built-in 700 Series 32 (BIG32) | Built-in Prestige 500 | Built-in Prestige PRO 500', 4)
+builtin('Napoleon', 'Built-in 700 Series 38 (BIG38)', 5)
+builtin('Napoleon', 'Built-in 700 Series 44 (BIG44) | Built-in Prestige PRO 665', 6)
+builtin('Bull', 'Steer built-in | Outlaw built-in | Lonestar built-in | Lonestar Select built-in | Angus built-in', 4)
+builtin('Bull', 'Brahma built-in', 5)
+builtin('Bull', 'Diablo built-in', 6)
+builtin('Whistler', 'Burford 3 built-in | Burford 4 built-in', 4)
+builtin('Whistler', 'Burford 5 built-in', 5)
+builtin('Weber', 'Summit S-460 built-in', 4)
+builtin('Weber', 'Summit S-660 built-in', 6)
+gas('Whistler', 'Cirencester 4', 4)
+gas('Whistler', 'Cirencester 6', 6)
+gas('Bull', 'Steer cart', 3)
+gas('Bull', 'Outlaw cart | Lonestar Select cart | Angus cart', 4)
+gas('Bull', 'Brahma cart', 5)
+
+# ---- Budget brands: one price for any gas model, kettle price for charcoal
+for b in ('Outback', 'Campingaz', 'Landmann'):
+    M.append(dict(brand=b, model='gas barbecue (any model)', type='gas', burners=None, band='budget'))
+    M.append(dict(brand=b, model='charcoal barbecue (any model)', type='kettle', burners=None, band='kettle'))
+
 # brands we know but where models vary too much: customer picks the type and burners
-OTHER_BRANDS = ['Outback', 'Campingaz', 'Landmann', 'Boss Grill', 'Rangemaster', 'Tower', 'Ninja', 'Cadac',
+OTHER_BRANDS = ['Boss Grill', 'Rangemaster', 'Tower', 'Ninja', 'Cadac',
                 'Lifestyle', 'Clifton', 'Dellonda', 'Nexgrill', 'BillyOh', 'Sahara', 'Beefeater']

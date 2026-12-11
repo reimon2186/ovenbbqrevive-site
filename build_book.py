@@ -217,11 +217,32 @@ def bbq_smoker():
     return svg(b)
 
 
+def bbq_builtin(burners):
+    """Stainless grill head set into an outdoor-kitchen counter, doors below."""
+    w = 60 + burners * 9
+    x = 80 - w / 2
+    b = ''
+    b += f'<rect x="10" y="74" width="140" height="56" rx="3" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<rect x="6" y="68" width="148" height="8" rx="2" fill="{PEACH}" stroke="{INK}" stroke-width="2.5"/>'
+    for dx in (16, 82):
+        b += f'<rect x="{dx}" y="82" width="62" height="42" rx="2" fill="{GLASS}" stroke="{INK}" stroke-width="2"/>'
+        b += f'<line x1="{dx+24}" y1="88" x2="{dx+38}" y2="88" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<path d="M{x} 68 L{x} 40 Q{x} 22 {x+18} 22 L{x+w-18} 22 Q{x+w} 22 {x+w} 40 L{x+w} 68 Z" fill="#fff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    b += f'<rect x="{x+10}" y="30" width="{w-20}" height="18" rx="4" fill="{GLASS}"/>'
+    b += f'<line x1="{x+14}" y1="53" x2="{x+w-14}" y2="53" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>'
+    gap = w / (burners + 1)
+    for i in range(burners):
+        b += f'<circle cx="{x+gap*(i+1):.1f}" cy="61" r="3.8" fill="{ORANGE}" stroke="{INK}" stroke-width="1.5"/>'
+    return svg(b)
+
+
 BBQ_DRAW = {'kettle': bbq_kettle(), 'kamado': bbq_kamado(), 'pellet': bbq_pellet(), 'smoker': bbq_smoker()}
 for n in range(1, 7):
     BBQ_DRAW[f'gas{n}'] = bbq_gas(n)
 for n in (1, 2):
     BBQ_DRAW[f'portable{n}'] = bbq_portable(n)
+for n in range(3, 7):
+    BBQ_DRAW[f'builtin{n}'] = bbq_builtin(n)
 
 
 SERVICES = [
@@ -268,6 +289,7 @@ import bbq_data
 BBQ_JSON = json.dumps({
     'bands': {k: {'label': v[0], 'price': v[1], 'service': v[2]} for k, v in bbq_data.BANDS.items()},
     'gasBand': bbq_data.GAS_BAND,
+    'builtinBand': bbq_data.BUILTIN_BAND,
     'models': bbq_data.M,
     'otherBrands': bbq_data.OTHER_BRANDS,
     'pics': BBQ_DRAW,
@@ -360,7 +382,9 @@ CSS = '''    <style>
       .bbq-result .oven-price{display:block}
       .bbq-note{font-size:14px;color:#333;line-height:1.5;margin:0 auto 14px;max-width:460px}
       .bbq-book{display:inline-block;background:#fe5b26;color:#000;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
-      .bbq-again{display:block;margin:12px auto 0;background:none;border:0;color:#000;text-decoration:underline;font-family:inherit;font-size:15px;cursor:pointer}
+      .bbq-again{display:block;margin:12px auto 0;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:15px;padding:.75rem 1.1rem;cursor:pointer}
+      .bbq-result{position:relative}
+      .bbq-back{display:block;margin:0 0 8px;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:16px;padding:.6rem 1rem;cursor:pointer}
       .hidden{display:none!important}
       @media (max-width:767px){
         .what-tabs button{font-size:16px;padding:.8rem 1.1rem}
@@ -446,7 +470,14 @@ SCRIPT = r'''        <script>
           // ---------- barbecue finder ----------
           var D = __BBQ__;
           var TYPE_NAME = { gas: 'Gas barbecue', portable: 'Portable gas barbecue', kettle: 'Charcoal kettle',
-                            kamado: 'Egg / kamado', pellet: 'Pellet grill', smoker: 'Smoker' };
+                            kamado: 'Ceramic egg / kamado', pellet: 'Pellet grill', smoker: 'Smoker',
+                            builtin: 'Built-in gas barbecue' };
+          var NOTES = {
+            kamado: 'Ceramic is porous, so it never gets chemicals: a hot burn cleans the inside. We take out all the charcoal and ash, vacuum it out with our industrial vacuum, clean every stainless steel part to perfection, and degrease and polish the outside.',
+            kettle: 'We empty out the charcoal and ash, clean the grates and bowl inside and out, and degrease and polish the outside.',
+            def: 'Includes a full strip-down: grills, burners, flavourisers and drip tray in our hot dip tank, and the hood and firebox degreased by hand.'
+          };
+          var cameFrom = null;
           var search = document.getElementById('bbq-search');
           var results = document.getElementById('bbq-results');
           var brandSel = document.getElementById('bbq-brand');
@@ -461,6 +492,7 @@ SCRIPT = r'''        <script>
           function picFor(type, burners) {
             if (type === 'gas') return D.pics['gas' + Math.min(burners || 3, 6)];
             if (type === 'portable') return D.pics['portable' + Math.min(burners || 1, 2)];
+            if (type === 'builtin') return D.pics['builtin' + Math.max(3, Math.min(burners || 4, 6))];
             return D.pics[type];
           }
           function label(m) { return m.brand + ' ' + m.model; }
@@ -537,9 +569,9 @@ SCRIPT = r'''        <script>
             document.getElementById('bbq-name').textContent = m.model ? label(m) : (m.brand ? m.brand + ' ' : '') + TYPE_NAME[m.type];
             document.getElementById('bbq-meta').textContent = meta(m);
             document.getElementById('bbq-price').textContent = '£' + priceOf(m);
-            document.getElementById('bbq-note').textContent = estimateOnly ?
-              'This is our usual price for this type and size. We\'ll confirm it when we see your barbecue, before we start. Nothing changes without your OK.' :
-              'Includes a full strip-down: grills, burners, flavourisers and drip tray in our hot dip tank, and the hood and firebox degreased by hand.';
+            var note = NOTES[m.type] || NOTES.def;
+            if (estimateOnly) note = 'This is our usual price for this type and size. We\'ll confirm it when we see your barbecue, before we start. ' + note;
+            document.getElementById('bbq-note').textContent = note;
             var bookBtn = document.getElementById('bbq-book');
             var name = m.model ? label(m) : (m.brand ? m.brand + ' ' : '') + TYPE_NAME[m.type] + (m.burners ? ' (' + m.burners + ' burners)' : '');
             if (band.service) {
@@ -554,12 +586,25 @@ SCRIPT = r'''        <script>
               bookBtn.textContent = 'Book this clean on WhatsApp';
               bookBtn.href = WA + encodeURIComponent('Hi, I\'d like to book a barbecue clean. It\'s a ' + name + ' (£' + priceOf(m) + ' on your website).');
             }
+            cameFrom = estimateOnly ? unsure : finder;
             results.innerHTML = '';
             finder.classList.add('hidden');
             unsure.classList.add('hidden');
             box.classList.remove('hidden');
-            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            bbq.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            try { history.pushState({ bbqResult: 1 }, '', '#bbq'); } catch (e) {}
           }
+
+          // back to exactly where they were, with their search or choices still there
+          function back(fromHistory) {
+            box.classList.add('hidden');
+            finder.classList.remove('hidden');
+            unsure.classList.remove('hidden');
+            (cameFrom || finder).scrollIntoView({ block: 'start' });
+            if (!fromHistory) { try { history.back(); } catch (e) {} }
+          }
+          document.getElementById('bbq-back').addEventListener('click', function () { back(false); });
+          window.addEventListener('popstate', function () { if (!box.classList.contains('hidden') && step2.hidden) back(true); });
 
           function reset() {
             box.classList.add('hidden');
@@ -572,25 +617,26 @@ SCRIPT = r'''        <script>
             document.querySelectorAll('#bbq-types button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
             finder.scrollIntoView({ block: 'start' });
           }
-          document.getElementById('bbq-again').addEventListener('click', reset);
+          document.getElementById('bbq-again').addEventListener('click', function () { back(false); });
 
           function goUnsure() { unsure.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
           // "can't find yours": pick the type, and the burners for gas
-          var BAND_BY_TYPE = { kettle: 'small', kamado: 'medium', pellet: 'three', smoker: 'medium' };
+          var BAND_BY_TYPE = { kettle: 'kettle', kamado: 'kamado', pellet: 'three', smoker: 'medium' };
           document.querySelectorAll('#bbq-types button').forEach(function (btn) {
             btn.addEventListener('click', function () {
               document.querySelectorAll('#bbq-types button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
               var type = btn.dataset.type;
-              if (type === 'gas' || type === 'portable') {
-                var max = type === 'gas' ? 6 : 2;
+              if (type === 'gas' || type === 'builtin') {
+                var max = 6;
                 burnerBox.innerHTML = '';
                 for (var n = 1; n <= max; n++) {
                   (function (n) {
                     var b = document.createElement('button');
                     b.type = 'button'; b.textContent = n === 6 ? '6+' : n;
                     b.addEventListener('click', function () {
-                      show({ brand: chosenBrand, type: type, burners: n, band: D.gasBand[n] }, true);
+                      var bands = type === 'builtin' ? D.builtinBand : D.gasBand;
+                      show({ brand: chosenBrand, type: type, burners: n, band: bands[n] }, true);
                     });
                     burnerBox.appendChild(b);
                   })(n);
@@ -613,7 +659,7 @@ SCRIPT = r'''        <script>
         })();
         </script>
 '''.replace('__BBQ__', BBQ_JSON)
-pic_gas, pic_portable, pic_kettle = BBQ_DRAW['gas3'], BBQ_DRAW['portable1'], BBQ_DRAW['kettle']
+pic_gas, pic_builtin, pic_kettle = BBQ_DRAW['gas3'], BBQ_DRAW['builtin4'], BBQ_DRAW['kettle']
 pic_kamado, pic_pellet, pic_smoker = BBQ_DRAW['kamado'], BBQ_DRAW['pellet'], BBQ_DRAW['smoker']
 
 MAIN = f'''        <main class="book-main">
@@ -680,13 +726,14 @@ MAIN = f'''        <main class="book-main">
                 </div>
 
                 <div class="bbq-result hidden" id="bbq-result" aria-live="polite">
+                    <button type="button" class="bbq-back" id="bbq-back">&larr; Back</button>
                     <span class="oven-pic" id="bbq-pic"></span>
                     <h3 id="bbq-name"></h3>
                     <p class="bbq-meta" id="bbq-meta"></p>
                     <span class="oven-price" id="bbq-price"></span>
                     <p class="bbq-note" id="bbq-note"></p>
                     <a class="bbq-book" id="bbq-book" href="#">Book this clean</a>
-                    <button type="button" class="bbq-again" id="bbq-again">Not the right one? Start again</button>
+                    <button type="button" class="bbq-again" id="bbq-again">Not your barbecue? Go back and choose again</button>
                 </div>
 
                 <div class="not-sure" id="bbq-unsure">
@@ -694,7 +741,7 @@ MAIN = f'''        <main class="book-main">
                     <p style="margin:0 0 6px">Tap the one that looks most like it.</p>
                     <div class="bbq-pick" id="bbq-types">
                         <button type="button" data-type="gas" aria-pressed="false">{pic_gas}Gas barbecue</button>
-                        <button type="button" data-type="portable" aria-pressed="false">{pic_portable}Small portable gas</button>
+                        <button type="button" data-type="builtin" aria-pressed="false">{pic_builtin}Built-in (outdoor kitchen)</button>
                         <button type="button" data-type="kettle" aria-pressed="false">{pic_kettle}Charcoal kettle</button>
                         <button type="button" data-type="kamado" aria-pressed="false">{pic_kamado}Egg / kamado</button>
                         <button type="button" data-type="pellet" aria-pressed="false">{pic_pellet}Pellet grill</button>
@@ -744,6 +791,8 @@ MAIN = f'''        <main class="book-main">
 
 s = open('book.html').read()
 s = re.sub(r'    <style>.*?</style>', lambda m: CSS, s, count=1, flags=re.S)
+# remove every earlier copy of the page script, then put the new main + script in once
+s = re.sub(r'        <script>\n        \(function \(\) \{.*?\}\)\(\);\n        </script>\n', '', s, flags=re.S)
 s = re.sub(r'        <main class="book-main">.*?</main>\n', lambda m: MAIN, s, count=1, flags=re.S)
 open('book.html', 'w').write(s)
 print('ok', len(s))
