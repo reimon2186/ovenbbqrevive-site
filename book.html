@@ -10,52 +10,56 @@
     <link rel="stylesheet" href="resources/css/index.css?v=20261203">
     <link rel="stylesheet" href="resources/css/nav.css?v=20261211">
     <style>
-      .book-main{max-width:1080px;margin:0 auto;padding:32px 16px 60px;font-family:Montserrat,Arial,sans-serif;color:#222}
+      .book-main{max-width:1080px;margin:0 auto;padding:32px 16px 60px;font-family:Montserrat,Arial,sans-serif;color:#000}
       .book-main h1{text-align:center;font-size:clamp(26px,4vw,40px);margin:0 0 10px}
-      .book-intro{text-align:center;font-size:17px;line-height:1.6;color:#444;max-width:720px;margin:0 auto 14px}
+      .book-intro{text-align:center;font-size:17px;line-height:1.6;color:#333;max-width:720px;margin:0 auto 14px}
       .book-points{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;list-style:none;padding:0;margin:0 0 26px;font-weight:600;font-size:15px}
       .book-points li:before{content:"\2713";color:#fe5b26;font-weight:800;margin-right:6px}
-      .step-label{display:inline-block;background:#fe5b26;color:#fff;font-weight:700;font-size:13px;letter-spacing:.5px;border-radius:20px;padding:4px 12px;margin-bottom:8px}
+      #step1{text-align:center;max-width:1014px;margin:0 auto}
+      #step1 .not-sure{text-align:left}
+      .step-label{display:inline-block;background:#fe5b26;color:#000;font-weight:700;font-size:13px;letter-spacing:.5px;border-radius:20px;padding:4px 12px;margin-bottom:8px}
       .book-main h2{font-size:clamp(21px,3vw,28px);margin:0 0 6px}
-      .step-sub{margin:0 0 18px;color:#555;line-height:1.5}
-      .oven-group{margin:0 0 10px;font-size:17px;color:#444;font-weight:700}
-      .oven-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:26px}
-      .oven-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:2px solid #eee2d6;border-radius:14px;padding:14px 12px 16px;cursor:pointer;font-family:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
-      .oven-card:hover,.oven-card:focus-visible{border-color:#fe5b26;box-shadow:0 6px 18px rgba(254,91,38,.18);transform:translateY(-2px);outline:none}
-      .oven-pic{width:100%;max-width:170px;aspect-ratio:160/140;display:block;margin-bottom:8px}
+      .step-sub{margin:0 0 18px;color:#333;line-height:1.5}
+      .oven-group{text-align:center;margin:0 0 14px;font-size:17px;color:#000;font-weight:700}
+      .oven-grid{display:grid;grid-template-columns:repeat(auto-fit,190px);justify-content:center;gap:16px;margin-bottom:30px}
+      .oven-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid #fdd1ad;border-radius:10px;padding:16px 14px 18px;cursor:pointer;font-family:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+      .oven-card:hover,.oven-card:focus-visible{border-color:#fe5b26;box-shadow:0 4px 0 #fe5b26;transform:translateY(-2px);outline:none}
+      .oven-pic{width:100%;max-width:150px;aspect-ratio:160/140;display:block;margin-bottom:8px}
       .oven-pic svg{width:100%;height:100%;display:block}
-      .oven-name{font-weight:700;font-size:17px;line-height:1.25}
+      .oven-name{font-weight:700;font-size:17px;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
       .oven-price{font-weight:800;font-size:22px;color:#fe5b26;margin:4px 0 6px}
-      .oven-hint{font-size:14px;line-height:1.45;color:#555;flex:1}
-      .oven-pick{margin-top:12px;background:#fe5b26;color:#fff;font-weight:700;border-radius:8px;padding:10px 14px;width:100%;font-size:16px}
-      .not-sure{background:#feebdb;border-radius:14px;padding:20px 22px;margin:4px 0 30px}
+      .oven-hint{font-size:14px;line-height:1.45;color:#333;flex:1}
+      .oven-pick{margin-top:14px;display:inline-block;background:#fe5b26;color:#000;font-weight:700;border-radius:10px;padding:.7rem 1.2rem;font-size:15px;line-height:1}
+      .not-sure{background:#feebdb;border-radius:10px;padding:20px 22px;margin:4px 0 30px}
       .not-sure h3{margin:0 0 10px;font-size:19px}
       .not-sure ul{margin:0;padding-left:20px;line-height:1.6}
       .not-sure li{margin-bottom:6px}
-      .not-sure .wa{display:inline-block;margin-top:10px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:10px 16px}
+      .not-sure .wa{display:inline-block;margin-top:12px;background:#fe5b26;color:#000;font-weight:700;text-decoration:none;border-radius:10px;padding:.8rem 1.2rem;line-height:1.2}
       #step2[hidden]{display:none}
       #step2{scroll-margin-top:170px}
-      .chosen{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #fe5b26;border-radius:14px;padding:10px 14px;margin:0 0 16px}
+      .chosen{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #fe5b26;border-radius:10px;padding:10px 14px;margin:0 0 16px}
       .chosen-pic{width:76px;flex:none}
       .chosen-pic svg{width:100%;height:auto;display:block}
       .chosen-text{flex:1;line-height:1.35}
       .chosen-text strong{display:block;font-size:18px}
       .chosen-text span{color:#fe5b26;font-weight:800;font-size:18px}
-      .change-btn{background:#fff;border:2px solid #222;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
-      .book-frame{background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.08);overflow:hidden;border:1px solid #f1e3d6}
+      .change-btn{background:#fff;border:1px solid #000;color:#000;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+      .book-frame{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #fdd1ad}
       .book-frame iframe{display:block;width:100%;height:1000px;border:0}
       .sheet-bar{display:none}
       @media (max-width:767px){
-        .oven-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-        .oven-card{padding:10px 8px 12px}
+        .oven-grid{grid-template-columns:repeat(2,minmax(0,160px));gap:14px}
+        .oven-card{padding:14px 10px 16px}
+        .oven-pic{max-width:118px}
+        .oven-grid>.oven-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px);max-width:160px}
         .oven-name{font-size:15px}
         .oven-hint{font-size:13px}
-        .oven-pick{font-size:15px;padding:9px 8px}
+        .oven-pick{font-size:14px;padding:.65rem 1rem}
         /* on phones the booking step opens full screen, so only one thing scrolls */
         #step2.sheet-open{position:fixed;inset:0;z-index:30000;background:#fff;display:flex;flex-direction:column}
         #step2.sheet-open .chosen,#step2.sheet-open .step-label,#step2.sheet-open h2{display:none}
-        #step2.sheet-open .sheet-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #eee;background:#feebdb;flex:none}
-        .sheet-bar button{background:#fff;border:2px solid #222;border-radius:8px;padding:7px 12px;font-weight:700;font-size:15px;font-family:inherit}
+        #step2.sheet-open .sheet-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #fdd1ad;background:#feebdb;flex:none}
+        .sheet-bar button{background:#fff;border:1px solid #000;color:#000;border-radius:10px;padding:7px 12px;font-weight:700;font-size:15px;font-family:inherit}
         .sheet-bar .sheet-title{flex:1;font-weight:700;font-size:15px;line-height:1.25}
         .sheet-bar .sheet-title span{color:#fe5b26}
         #step2.sheet-open .book-frame{flex:1;border-radius:0;border:0;box-shadow:none}
@@ -63,9 +67,9 @@
         body.sheet-lock{overflow:hidden}
       }
       .book-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
-      .book-help div{background:#feebdb;border-radius:12px;padding:20px}
+      .book-help div{background:#feebdb;border-radius:10px;padding:20px}
       .book-help h2{font-size:19px;margin:0 0 8px}
-      .book-help p{margin:0;line-height:1.55;color:#444}
+      .book-help p{margin:0;line-height:1.55;color:#333}
       .book-help a{color:#fe5b26;font-weight:700}
     </style>
 
@@ -163,35 +167,35 @@
                 <p class="oven-group">Built-in ovens (fitted into your kitchen units)</p>
                 <div class="oven-grid">
                     <button type="button" class="oven-card" data-service="4" data-name="Single oven" data-price="70" data-key="single">
-                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="10" width="80" height="122" rx="6" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><circle cx="52" cy="21" r="3.5" fill="#2b2b2b"/><circle cx="108" cy="21" r="3.5" fill="#2b2b2b"/><rect x="69.0" y="17" width="22" height="8" rx="2" fill="#2b2b2b"/><rect x="47" y="32" width="66" height="93" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="55" y1="39" x2="105" y2="39" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="46" width="50" height="71" rx="3" fill="#d6e6ef"/></svg></span>
+                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="10" width="80" height="122" rx="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="52" cy="21" r="3.5" fill="#000"/><circle cx="108" cy="21" r="3.5" fill="#000"/><rect x="69.0" y="17" width="22" height="8" rx="2" fill="#000"/><rect x="47" y="32" width="66" height="93" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="55" y1="39" x2="105" y2="39" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="46" width="50" height="71" rx="3" fill="#feebdb"/></svg></span>
                         <span class="oven-name">Single oven</span>
                         <span class="oven-price">£70</span>
                         <span class="oven-hint">One oven door. Built into your kitchen units, under the hob or at eye level.</span>
                         <span class="oven-pick">Choose this</span>
                     </button>
                     <button type="button" class="oven-card" data-service="5" data-name="Double oven" data-price="90" data-key="double">
-                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="6" width="80" height="130" rx="6" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><circle cx="52" cy="17" r="3.5" fill="#2b2b2b"/><circle cx="108" cy="17" r="3.5" fill="#2b2b2b"/><rect x="69.0" y="13" width="22" height="8" rx="2" fill="#2b2b2b"/><rect x="47" y="28" width="66" height="34" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="55" y1="35" x2="105" y2="35" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="42" width="50" height="12" rx="3" fill="#d6e6ef"/><rect x="47" y="66" width="66" height="64" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="55" y1="73" x2="105" y2="73" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="80" width="50" height="42" rx="3" fill="#d6e6ef"/></svg></span>
+                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="6" width="80" height="130" rx="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="52" cy="17" r="3.5" fill="#000"/><circle cx="108" cy="17" r="3.5" fill="#000"/><rect x="69.0" y="13" width="22" height="8" rx="2" fill="#000"/><rect x="47" y="28" width="66" height="34" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="55" y1="35" x2="105" y2="35" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="42" width="50" height="12" rx="3" fill="#feebdb"/><rect x="47" y="66" width="66" height="64" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="55" y1="73" x2="105" y2="73" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="80" width="50" height="42" rx="3" fill="#feebdb"/></svg></span>
                         <span class="oven-name">Double oven</span>
                         <span class="oven-price">£90</span>
                         <span class="oven-hint">One appliance with two doors: a small top oven or grill and a bigger oven below, with one set of controls.</span>
                         <span class="oven-pick">Choose this</span>
                     </button>
                     <button type="button" class="oven-card" data-service="6" data-name="Two single ovens" data-price="130" data-key="two_singles">
-                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="4" width="80" height="64" rx="6" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><circle cx="52" cy="15" r="3.5" fill="#2b2b2b"/><circle cx="108" cy="15" r="3.5" fill="#2b2b2b"/><rect x="69.0" y="11" width="22" height="8" rx="2" fill="#2b2b2b"/><rect x="47" y="26" width="66" height="35" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="55" y1="33" x2="105" y2="33" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="40" width="50" height="13" rx="3" fill="#d6e6ef"/><rect x="40" y="72" width="80" height="64" rx="6" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><circle cx="52" cy="83" r="3.5" fill="#2b2b2b"/><circle cx="108" cy="83" r="3.5" fill="#2b2b2b"/><rect x="69.0" y="79" width="22" height="8" rx="2" fill="#2b2b2b"/><rect x="47" y="94" width="66" height="35" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="55" y1="101" x2="105" y2="101" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="108" width="50" height="13" rx="3" fill="#d6e6ef"/></svg></span>
+                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="4" width="80" height="64" rx="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="52" cy="15" r="3.5" fill="#000"/><circle cx="108" cy="15" r="3.5" fill="#000"/><rect x="69.0" y="11" width="22" height="8" rx="2" fill="#000"/><rect x="47" y="26" width="66" height="35" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="55" y1="33" x2="105" y2="33" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="40" width="50" height="13" rx="3" fill="#feebdb"/><rect x="40" y="72" width="80" height="64" rx="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="52" cy="83" r="3.5" fill="#000"/><circle cx="108" cy="83" r="3.5" fill="#000"/><rect x="69.0" y="79" width="22" height="8" rx="2" fill="#000"/><rect x="47" y="94" width="66" height="35" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="55" y1="101" x2="105" y2="101" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="108" width="50" height="13" rx="3" fill="#feebdb"/></svg></span>
                         <span class="oven-name">Two single ovens</span>
                         <span class="oven-price">£130</span>
                         <span class="oven-hint">Two separate full-size ovens, each with its own controls. Stacked or side by side.</span>
                         <span class="oven-pick">Choose this</span>
                     </button>
                     <button type="button" class="oven-card" data-service="7" data-name="Combi microwave oven" data-price="65" data-key="combi">
-                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="38" width="116" height="66" rx="6" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><rect x="29" y="45" width="76" height="52" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><rect x="35" y="51" width="64" height="40" rx="3" fill="#d6e6ef"/><line x1="100" y1="50" x2="100" y2="92" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="110" y="47" width="20" height="10" rx="2" fill="#2b2b2b"/><rect x="112" y="62" width="7" height="5" rx="1" fill="#bbb"/><rect x="121" y="62" width="7" height="5" rx="1" fill="#bbb"/><rect x="112" y="70" width="7" height="5" rx="1" fill="#bbb"/><rect x="121" y="70" width="7" height="5" rx="1" fill="#bbb"/><rect x="112" y="78" width="7" height="5" rx="1" fill="#bbb"/><rect x="121" y="78" width="7" height="5" rx="1" fill="#bbb"/></svg></span>
+                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="38" width="116" height="66" rx="6" fill="#fff" stroke="#000" stroke-width="3"/><rect x="29" y="45" width="76" height="52" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><rect x="35" y="51" width="64" height="40" rx="3" fill="#feebdb"/><line x1="100" y1="50" x2="100" y2="92" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="110" y="47" width="20" height="10" rx="2" fill="#000"/><rect x="112" y="62" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="121" y="62" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="112" y="70" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="121" y="70" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="112" y="78" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="121" y="78" width="7" height="5" rx="1" fill="#fdd1ad"/></svg></span>
                         <span class="oven-name">Combi microwave oven</span>
                         <span class="oven-price">£65</span>
                         <span class="oven-hint">A smaller oven that is also a microwave. It has microwave buttons and often a turntable.</span>
                         <span class="oven-pick">Choose this</span>
                     </button>
                     <button type="button" class="oven-card" data-service="8" data-name="Single oven + combi microwave" data-price="120" data-key="single_combi">
-                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="4" width="92" height="48" rx="6" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><rect x="41" y="11" width="52" height="34" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><rect x="47" y="17" width="40" height="22" rx="3" fill="#d6e6ef"/><line x1="88" y1="16" x2="88" y2="40" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="98" y="13" width="20" height="10" rx="2" fill="#2b2b2b"/><rect x="100" y="28" width="7" height="5" rx="1" fill="#bbb"/><rect x="109" y="28" width="7" height="5" rx="1" fill="#bbb"/><rect x="100" y="36" width="7" height="5" rx="1" fill="#bbb"/><rect x="109" y="36" width="7" height="5" rx="1" fill="#bbb"/><rect x="100" y="44" width="7" height="5" rx="1" fill="#bbb"/><rect x="109" y="44" width="7" height="5" rx="1" fill="#bbb"/><rect x="40" y="56" width="80" height="80" rx="6" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><circle cx="52" cy="67" r="3.5" fill="#2b2b2b"/><circle cx="108" cy="67" r="3.5" fill="#2b2b2b"/><rect x="69.0" y="63" width="22" height="8" rx="2" fill="#2b2b2b"/><rect x="47" y="78" width="66" height="51" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="55" y1="85" x2="105" y2="85" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="92" width="50" height="29" rx="3" fill="#d6e6ef"/></svg></span>
+                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="4" width="92" height="48" rx="6" fill="#fff" stroke="#000" stroke-width="3"/><rect x="41" y="11" width="52" height="34" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><rect x="47" y="17" width="40" height="22" rx="3" fill="#feebdb"/><line x1="88" y1="16" x2="88" y2="40" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="98" y="13" width="20" height="10" rx="2" fill="#000"/><rect x="100" y="28" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="109" y="28" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="100" y="36" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="109" y="36" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="100" y="44" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="109" y="44" width="7" height="5" rx="1" fill="#fdd1ad"/><rect x="40" y="56" width="80" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="52" cy="67" r="3.5" fill="#000"/><circle cx="108" cy="67" r="3.5" fill="#000"/><rect x="69.0" y="63" width="22" height="8" rx="2" fill="#000"/><rect x="47" y="78" width="66" height="51" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="55" y1="85" x2="105" y2="85" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="55" y="92" width="50" height="29" rx="3" fill="#feebdb"/></svg></span>
                         <span class="oven-name">Single oven + combi microwave</span>
                         <span class="oven-price">£120</span>
                         <span class="oven-hint">A combi microwave (with microwave buttons) above a full-size oven. Two separate appliances.</span>
@@ -202,21 +206,21 @@
                 <p class="oven-group">Range cookers (freestanding, wide, hob on top)</p>
                 <div class="oven-grid">
                     <button type="button" class="oven-card" data-service="9" data-name="Range cooker, 2 doors" data-price="150" data-key="range2">
-                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14 30 L146 30 L136 16 L24 16 Z" fill="#e9e9e9" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="42" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="66" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="94" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="118" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><rect x="10" y="30" width="140" height="98" rx="5" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><circle cx="24" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="40" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="56" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="72" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="88" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="104" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="120" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="136" cy="39" r="3.2" fill="#2b2b2b"/><rect x="16" y="128" width="10" height="6" fill="#2b2b2b"/><rect x="134" y="128" width="10" height="6" fill="#2b2b2b"/><rect x="17" y="48" width="76" height="74" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="25" y1="55" x2="85" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="25" y="62" width="60" height="52" rx="3" fill="#d6e6ef"/><circle cx="83" cy="112" r="8" fill="#fe5b26"/><text x="83" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">1</text><rect x="98" y="48" width="45" height="74" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="106" y1="55" x2="135" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="62" width="29" height="52" rx="3" fill="#d6e6ef"/><circle cx="133" cy="112" r="8" fill="#fe5b26"/><text x="133" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">2</text></svg></span>
+                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14 30 L146 30 L136 16 L24 16 Z" fill="#feebdb" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="42" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="66" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="94" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="118" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><rect x="10" y="30" width="140" height="98" rx="5" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="24" cy="39" r="3.2" fill="#000"/><circle cx="40" cy="39" r="3.2" fill="#000"/><circle cx="56" cy="39" r="3.2" fill="#000"/><circle cx="72" cy="39" r="3.2" fill="#000"/><circle cx="88" cy="39" r="3.2" fill="#000"/><circle cx="104" cy="39" r="3.2" fill="#000"/><circle cx="120" cy="39" r="3.2" fill="#000"/><circle cx="136" cy="39" r="3.2" fill="#000"/><rect x="16" y="128" width="10" height="6" fill="#000"/><rect x="134" y="128" width="10" height="6" fill="#000"/><rect x="17" y="48" width="76" height="74" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="25" y1="55" x2="85" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="25" y="62" width="60" height="52" rx="3" fill="#feebdb"/><circle cx="83" cy="112" r="8" fill="#fe5b26"/><text x="83" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">1</text><rect x="98" y="48" width="45" height="74" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="106" y1="55" x2="135" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="62" width="29" height="52" rx="3" fill="#feebdb"/><circle cx="133" cy="112" r="8" fill="#fe5b26"/><text x="133" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">2</text></svg></span>
                         <span class="oven-name">Range cooker, 2 doors</span>
                         <span class="oven-price">£150</span>
                         <span class="oven-hint">Freestanding wide cooker, hob on top, 2 oven doors. Hob clean included.</span>
                         <span class="oven-pick">Choose this</span>
                     </button>
                     <button type="button" class="oven-card" data-service="10" data-name="Range cooker, 3 doors" data-price="175" data-key="range3">
-                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14 30 L146 30 L136 16 L24 16 Z" fill="#e9e9e9" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="42" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="66" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="94" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="118" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><rect x="10" y="30" width="140" height="98" rx="5" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><circle cx="24" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="40" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="56" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="72" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="88" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="104" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="120" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="136" cy="39" r="3.2" fill="#2b2b2b"/><rect x="16" y="128" width="10" height="6" fill="#2b2b2b"/><rect x="134" y="128" width="10" height="6" fill="#2b2b2b"/><rect x="17" y="48" width="76" height="74" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="25" y1="55" x2="85" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="25" y="62" width="60" height="52" rx="3" fill="#d6e6ef"/><circle cx="83" cy="112" r="8" fill="#fe5b26"/><text x="83" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">1</text><rect x="98" y="48" width="45" height="30" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="106" y1="55" x2="135" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="62" width="29" height="8" rx="3" fill="#d6e6ef"/><circle cx="133" cy="68" r="8" fill="#fe5b26"/><text x="133" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">2</text><rect x="98" y="82" width="45" height="40" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="106" y1="89" x2="135" y2="89" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="96" width="29" height="18" rx="3" fill="#d6e6ef"/><circle cx="133" cy="112" r="8" fill="#fe5b26"/><text x="133" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">3</text></svg></span>
+                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14 30 L146 30 L136 16 L24 16 Z" fill="#feebdb" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="42" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="66" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="94" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="118" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><rect x="10" y="30" width="140" height="98" rx="5" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="24" cy="39" r="3.2" fill="#000"/><circle cx="40" cy="39" r="3.2" fill="#000"/><circle cx="56" cy="39" r="3.2" fill="#000"/><circle cx="72" cy="39" r="3.2" fill="#000"/><circle cx="88" cy="39" r="3.2" fill="#000"/><circle cx="104" cy="39" r="3.2" fill="#000"/><circle cx="120" cy="39" r="3.2" fill="#000"/><circle cx="136" cy="39" r="3.2" fill="#000"/><rect x="16" y="128" width="10" height="6" fill="#000"/><rect x="134" y="128" width="10" height="6" fill="#000"/><rect x="17" y="48" width="76" height="74" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="25" y1="55" x2="85" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="25" y="62" width="60" height="52" rx="3" fill="#feebdb"/><circle cx="83" cy="112" r="8" fill="#fe5b26"/><text x="83" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">1</text><rect x="98" y="48" width="45" height="30" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="106" y1="55" x2="135" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="62" width="29" height="8" rx="3" fill="#feebdb"/><circle cx="133" cy="68" r="8" fill="#fe5b26"/><text x="133" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">2</text><rect x="98" y="82" width="45" height="40" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="106" y1="89" x2="135" y2="89" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="96" width="29" height="18" rx="3" fill="#feebdb"/><circle cx="133" cy="112" r="8" fill="#fe5b26"/><text x="133" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">3</text></svg></span>
                         <span class="oven-name">Range cooker, 3 doors</span>
                         <span class="oven-price">£175</span>
                         <span class="oven-hint">Freestanding wide cooker, hob on top, 3 oven doors. Hob clean included.</span>
                         <span class="oven-pick">Choose this</span>
                     </button>
                     <button type="button" class="oven-card" data-service="11" data-name="Range cooker, 4 doors" data-price="200" data-key="range4">
-                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14 30 L146 30 L136 16 L24 16 Z" fill="#e9e9e9" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="42" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="66" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="94" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="118" cy="23" rx="8" ry="3.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><rect x="10" y="30" width="140" height="98" rx="5" fill="#f4f4f4" stroke="#2b2b2b" stroke-width="3"/><circle cx="24" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="40" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="56" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="72" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="88" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="104" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="120" cy="39" r="3.2" fill="#2b2b2b"/><circle cx="136" cy="39" r="3.2" fill="#2b2b2b"/><rect x="16" y="128" width="10" height="6" fill="#2b2b2b"/><rect x="134" y="128" width="10" height="6" fill="#2b2b2b"/><rect x="17" y="48" width="76" height="28" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="25" y1="55" x2="85" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="25" y="62" width="60" height="6" rx="3" fill="#d6e6ef"/><circle cx="83" cy="66" r="8" fill="#fe5b26"/><text x="83" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">1</text><rect x="17" y="80" width="76" height="42" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="25" y1="87" x2="85" y2="87" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="25" y="94" width="60" height="20" rx="3" fill="#d6e6ef"/><circle cx="83" cy="112" r="8" fill="#fe5b26"/><text x="83" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">2</text><rect x="98" y="48" width="45" height="30" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="106" y1="55" x2="135" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="62" width="29" height="8" rx="3" fill="#d6e6ef"/><circle cx="133" cy="68" r="8" fill="#fe5b26"/><text x="133" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">3</text><rect x="98" y="82" width="45" height="40" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><line x1="106" y1="89" x2="135" y2="89" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="96" width="29" height="18" rx="3" fill="#d6e6ef"/><circle cx="133" cy="112" r="8" fill="#fe5b26"/><text x="133" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">4</text></svg></span>
+                        <span class="oven-pic"><svg viewBox="0 0 160 140" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14 30 L146 30 L136 16 L24 16 Z" fill="#feebdb" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="42" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="66" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="94" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="118" cy="23" rx="8" ry="3.5" fill="none" stroke="#000" stroke-width="2"/><rect x="10" y="30" width="140" height="98" rx="5" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="24" cy="39" r="3.2" fill="#000"/><circle cx="40" cy="39" r="3.2" fill="#000"/><circle cx="56" cy="39" r="3.2" fill="#000"/><circle cx="72" cy="39" r="3.2" fill="#000"/><circle cx="88" cy="39" r="3.2" fill="#000"/><circle cx="104" cy="39" r="3.2" fill="#000"/><circle cx="120" cy="39" r="3.2" fill="#000"/><circle cx="136" cy="39" r="3.2" fill="#000"/><rect x="16" y="128" width="10" height="6" fill="#000"/><rect x="134" y="128" width="10" height="6" fill="#000"/><rect x="17" y="48" width="76" height="28" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="25" y1="55" x2="85" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="25" y="62" width="60" height="6" rx="3" fill="#feebdb"/><circle cx="83" cy="66" r="8" fill="#fe5b26"/><text x="83" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">1</text><rect x="17" y="80" width="76" height="42" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="25" y1="87" x2="85" y2="87" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="25" y="94" width="60" height="20" rx="3" fill="#feebdb"/><circle cx="83" cy="112" r="8" fill="#fe5b26"/><text x="83" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">2</text><rect x="98" y="48" width="45" height="30" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="106" y1="55" x2="135" y2="55" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="62" width="29" height="8" rx="3" fill="#feebdb"/><circle cx="133" cy="68" r="8" fill="#fe5b26"/><text x="133" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">3</text><rect x="98" y="82" width="45" height="40" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><line x1="106" y1="89" x2="135" y2="89" stroke="#fe5b26" stroke-width="4" stroke-linecap="round"/><rect x="106" y="96" width="29" height="18" rx="3" fill="#feebdb"/><circle cx="133" cy="112" r="8" fill="#fe5b26"/><text x="133" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">4</text></svg></span>
                         <span class="oven-name">Range cooker, 4 doors</span>
                         <span class="oven-price">£200</span>
                         <span class="oven-hint">Freestanding wide cooker, hob on top, 4 oven doors. Hob clean included.</span>
@@ -268,6 +272,165 @@
                 </div>
             </div>
         </main>
+        <script>
+        (function () {
+          var BASE = 'https://ovenbbqrevive.trafft.com/booking?service=';
+          var step1 = document.getElementById('step1');
+          var step2 = document.getElementById('step2');
+          var frame = document.getElementById('booking-frame');
+          var phone = window.matchMedia('(max-width: 767px)');
+          var current = null;
+
+          function open(card) {
+            current = card;
+            var name = card.dataset.name, price = '£' + card.dataset.price;
+            step2.querySelector('.chosen-name').textContent = name;
+            step2.querySelector('.chosen-price').textContent = price;
+            step2.querySelector('.sheet-name').textContent = name;
+            step2.querySelector('.sheet-price').textContent = price;
+            step2.querySelector('.chosen-pic').innerHTML = card.querySelector('.oven-pic').innerHTML;
+            frame.src = BASE + card.dataset.service;
+            step2.hidden = false;
+            if (phone.matches) {
+              step2.classList.add('sheet-open');
+              document.body.classList.add('sheet-lock');
+            } else {
+              step1.hidden = true;
+              step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            try { history.pushState({ service: card.dataset.service }, '', '#' + card.dataset.key); } catch (e) {}
+          }
+
+          function close(fromHistory) {
+            step2.hidden = true;
+            step2.classList.remove('sheet-open');
+            document.body.classList.remove('sheet-lock');
+            step1.hidden = false;
+            frame.src = 'about:blank';
+            if (current) current.focus({ preventScroll: true });
+            step1.scrollIntoView({ block: 'start' });
+            if (!fromHistory) { try { history.pushState(null, '', location.pathname); } catch (e) {} }
+          }
+
+          document.querySelectorAll('.oven-card').forEach(function (card) {
+            card.addEventListener('click', function () { open(card); });
+          });
+          document.querySelectorAll('[data-change]').forEach(function (b) {
+            b.addEventListener('click', function () { close(false); });
+          });
+          // the phone's back button closes the booking step instead of leaving the page
+          window.addEventListener('popstate', function () { if (!step2.hidden) close(true); });
+          // open straight to an oven if the link has one, e.g. /book#double
+          var pre = location.hash && document.querySelector('.oven-card[data-key="' + location.hash.slice(1) + '"]');
+          if (pre) open(pre);
+        })();
+        </script>
+        <script>
+        (function () {
+          var BASE = 'https://ovenbbqrevive.trafft.com/booking?service=';
+          var step1 = document.getElementById('step1');
+          var step2 = document.getElementById('step2');
+          var frame = document.getElementById('booking-frame');
+          var phone = window.matchMedia('(max-width: 767px)');
+          var current = null;
+
+          function open(card) {
+            current = card;
+            var name = card.dataset.name, price = '£' + card.dataset.price;
+            step2.querySelector('.chosen-name').textContent = name;
+            step2.querySelector('.chosen-price').textContent = price;
+            step2.querySelector('.sheet-name').textContent = name;
+            step2.querySelector('.sheet-price').textContent = price;
+            step2.querySelector('.chosen-pic').innerHTML = card.querySelector('.oven-pic').innerHTML;
+            frame.src = BASE + card.dataset.service;
+            step2.hidden = false;
+            if (phone.matches) {
+              step2.classList.add('sheet-open');
+              document.body.classList.add('sheet-lock');
+            } else {
+              step1.hidden = true;
+              step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            try { history.pushState({ service: card.dataset.service }, '', '#' + card.dataset.key); } catch (e) {}
+          }
+
+          function close(fromHistory) {
+            step2.hidden = true;
+            step2.classList.remove('sheet-open');
+            document.body.classList.remove('sheet-lock');
+            step1.hidden = false;
+            frame.src = 'about:blank';
+            if (current) current.focus({ preventScroll: true });
+            step1.scrollIntoView({ block: 'start' });
+            if (!fromHistory) { try { history.pushState(null, '', location.pathname); } catch (e) {} }
+          }
+
+          document.querySelectorAll('.oven-card').forEach(function (card) {
+            card.addEventListener('click', function () { open(card); });
+          });
+          document.querySelectorAll('[data-change]').forEach(function (b) {
+            b.addEventListener('click', function () { close(false); });
+          });
+          // the phone's back button closes the booking step instead of leaving the page
+          window.addEventListener('popstate', function () { if (!step2.hidden) close(true); });
+          // open straight to an oven if the link has one, e.g. /book#double
+          var pre = location.hash && document.querySelector('.oven-card[data-key="' + location.hash.slice(1) + '"]');
+          if (pre) open(pre);
+        })();
+        </script>
+        <script>
+        (function () {
+          var BASE = 'https://ovenbbqrevive.trafft.com/booking?service=';
+          var step1 = document.getElementById('step1');
+          var step2 = document.getElementById('step2');
+          var frame = document.getElementById('booking-frame');
+          var phone = window.matchMedia('(max-width: 767px)');
+          var current = null;
+
+          function open(card) {
+            current = card;
+            var name = card.dataset.name, price = '£' + card.dataset.price;
+            step2.querySelector('.chosen-name').textContent = name;
+            step2.querySelector('.chosen-price').textContent = price;
+            step2.querySelector('.sheet-name').textContent = name;
+            step2.querySelector('.sheet-price').textContent = price;
+            step2.querySelector('.chosen-pic').innerHTML = card.querySelector('.oven-pic').innerHTML;
+            frame.src = BASE + card.dataset.service;
+            step2.hidden = false;
+            if (phone.matches) {
+              step2.classList.add('sheet-open');
+              document.body.classList.add('sheet-lock');
+            } else {
+              step1.hidden = true;
+              step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            try { history.pushState({ service: card.dataset.service }, '', '#' + card.dataset.key); } catch (e) {}
+          }
+
+          function close(fromHistory) {
+            step2.hidden = true;
+            step2.classList.remove('sheet-open');
+            document.body.classList.remove('sheet-lock');
+            step1.hidden = false;
+            frame.src = 'about:blank';
+            if (current) current.focus({ preventScroll: true });
+            step1.scrollIntoView({ block: 'start' });
+            if (!fromHistory) { try { history.pushState(null, '', location.pathname); } catch (e) {} }
+          }
+
+          document.querySelectorAll('.oven-card').forEach(function (card) {
+            card.addEventListener('click', function () { open(card); });
+          });
+          document.querySelectorAll('[data-change]').forEach(function (b) {
+            b.addEventListener('click', function () { close(false); });
+          });
+          // the phone's back button closes the booking step instead of leaving the page
+          window.addEventListener('popstate', function () { if (!step2.hidden) close(true); });
+          // open straight to an oven if the link has one, e.g. /book#double
+          var pre = location.hash && document.querySelector('.oven-card[data-key="' + location.hash.slice(1) + '"]');
+          if (pre) open(pre);
+        })();
+        </script>
         <script>
         (function () {
           var BASE = 'https://ovenbbqrevive.trafft.com/booking?service=';

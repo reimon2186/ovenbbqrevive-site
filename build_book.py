@@ -1,8 +1,10 @@
 """Builds the booking page (book.html): oven picker with drawings + Trafft booking step."""
 import re
 
-INK = '#2b2b2b'
-GLASS = '#d6e6ef'
+# Only the website's own colours: black, white, orange and the two peaches.
+INK = '#000'
+GLASS = '#feebdb'
+PEACH = '#fdd1ad'
 ORANGE = '#fe5b26'
 
 
@@ -13,7 +15,7 @@ def door(x, y, w, h, num=None):
     if num is not None:
         cx, cy = x + w - 10, y + h - 10
         s += (f'<circle cx="{cx}" cy="{cy}" r="8" fill="{ORANGE}"/>'
-              f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">{num}</text>')
+              f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#000" font-family="Arial">{num}</text>')
     return s
 
 
@@ -25,7 +27,7 @@ def controls(x, y, w):
 
 
 def cabinet(x, y, w, h):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#f4f4f4" stroke="{INK}" stroke-width="3"/>'
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#fff" stroke="{INK}" stroke-width="3"/>'
 
 
 def builtin_single(x, y, w, h):
@@ -36,7 +38,7 @@ def keypad(x, y):
     s = f'<rect x="{x}" y="{y}" width="20" height="10" rx="2" fill="{INK}"/>'
     for r in range(3):
         for c in range(2):
-            s += f'<rect x="{x+2+c*9}" y="{y+15+r*8}" width="7" height="5" rx="1" fill="#bbb"/>'
+            s += f'<rect x="{x+2+c*9}" y="{y+15+r*8}" width="7" height="5" rx="1" fill="{PEACH}"/>'
     return s
 
 
@@ -55,10 +57,10 @@ def svg(body):
 def range_cooker(doors):
     body = ''
     # hob top in perspective
-    body += f'<path d="M14 30 L146 30 L136 16 L24 16 Z" fill="#e9e9e9" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
+    body += f'<path d="M14 30 L146 30 L136 16 L24 16 Z" fill="{GLASS}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
     for cx in (42, 66, 94, 118):
         body += f'<ellipse cx="{cx}" cy="23" rx="8" ry="3.5" fill="none" stroke="{INK}" stroke-width="2"/>'
-    body += f'<rect x="10" y="30" width="140" height="98" rx="5" fill="#f4f4f4" stroke="{INK}" stroke-width="3"/>'
+    body += f'<rect x="10" y="30" width="140" height="98" rx="5" fill="#fff" stroke="{INK}" stroke-width="3"/>'
     for kx in range(24, 140, 16):
         body += f'<circle cx="{kx}" cy="39" r="3.2" fill="{INK}"/>'
     body += f'<rect x="16" y="128" width="10" height="6" fill="{INK}"/><rect x="134" y="128" width="10" height="6" fill="{INK}"/>'
@@ -118,52 +120,56 @@ built = '\n'.join(card(s) for s in SERVICES[:5])
 ranges = '\n'.join(card(s) for s in SERVICES[5:])
 
 CSS = '''    <style>
-      .book-main{max-width:1080px;margin:0 auto;padding:32px 16px 60px;font-family:Montserrat,Arial,sans-serif;color:#222}
+      .book-main{max-width:1080px;margin:0 auto;padding:32px 16px 60px;font-family:Montserrat,Arial,sans-serif;color:#000}
       .book-main h1{text-align:center;font-size:clamp(26px,4vw,40px);margin:0 0 10px}
-      .book-intro{text-align:center;font-size:17px;line-height:1.6;color:#444;max-width:720px;margin:0 auto 14px}
+      .book-intro{text-align:center;font-size:17px;line-height:1.6;color:#333;max-width:720px;margin:0 auto 14px}
       .book-points{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;list-style:none;padding:0;margin:0 0 26px;font-weight:600;font-size:15px}
       .book-points li:before{content:"\\2713";color:#fe5b26;font-weight:800;margin-right:6px}
-      .step-label{display:inline-block;background:#fe5b26;color:#fff;font-weight:700;font-size:13px;letter-spacing:.5px;border-radius:20px;padding:4px 12px;margin-bottom:8px}
+      #step1{text-align:center;max-width:1014px;margin:0 auto}
+      #step1 .not-sure{text-align:left}
+      .step-label{display:inline-block;background:#fe5b26;color:#000;font-weight:700;font-size:13px;letter-spacing:.5px;border-radius:20px;padding:4px 12px;margin-bottom:8px}
       .book-main h2{font-size:clamp(21px,3vw,28px);margin:0 0 6px}
-      .step-sub{margin:0 0 18px;color:#555;line-height:1.5}
-      .oven-group{margin:0 0 10px;font-size:17px;color:#444;font-weight:700}
-      .oven-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:26px}
-      .oven-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:2px solid #eee2d6;border-radius:14px;padding:14px 12px 16px;cursor:pointer;font-family:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
-      .oven-card:hover,.oven-card:focus-visible{border-color:#fe5b26;box-shadow:0 6px 18px rgba(254,91,38,.18);transform:translateY(-2px);outline:none}
-      .oven-pic{width:100%;max-width:170px;aspect-ratio:160/140;display:block;margin-bottom:8px}
+      .step-sub{margin:0 0 18px;color:#333;line-height:1.5}
+      .oven-group{text-align:center;margin:0 0 14px;font-size:17px;color:#000;font-weight:700}
+      .oven-grid{display:grid;grid-template-columns:repeat(auto-fit,190px);justify-content:center;gap:16px;margin-bottom:30px}
+      .oven-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid #fdd1ad;border-radius:10px;padding:16px 14px 18px;cursor:pointer;font-family:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+      .oven-card:hover,.oven-card:focus-visible{border-color:#fe5b26;box-shadow:0 4px 0 #fe5b26;transform:translateY(-2px);outline:none}
+      .oven-pic{width:100%;max-width:150px;aspect-ratio:160/140;display:block;margin-bottom:8px}
       .oven-pic svg{width:100%;height:100%;display:block}
-      .oven-name{font-weight:700;font-size:17px;line-height:1.25}
+      .oven-name{font-weight:700;font-size:17px;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
       .oven-price{font-weight:800;font-size:22px;color:#fe5b26;margin:4px 0 6px}
-      .oven-hint{font-size:14px;line-height:1.45;color:#555;flex:1}
-      .oven-pick{margin-top:12px;background:#fe5b26;color:#fff;font-weight:700;border-radius:8px;padding:10px 14px;width:100%;font-size:16px}
-      .not-sure{background:#feebdb;border-radius:14px;padding:20px 22px;margin:4px 0 30px}
+      .oven-hint{font-size:14px;line-height:1.45;color:#333;flex:1}
+      .oven-pick{margin-top:14px;display:inline-block;background:#fe5b26;color:#000;font-weight:700;border-radius:10px;padding:.7rem 1.2rem;font-size:15px;line-height:1}
+      .not-sure{background:#feebdb;border-radius:10px;padding:20px 22px;margin:4px 0 30px}
       .not-sure h3{margin:0 0 10px;font-size:19px}
       .not-sure ul{margin:0;padding-left:20px;line-height:1.6}
       .not-sure li{margin-bottom:6px}
-      .not-sure .wa{display:inline-block;margin-top:10px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:10px 16px}
+      .not-sure .wa{display:inline-block;margin-top:12px;background:#fe5b26;color:#000;font-weight:700;text-decoration:none;border-radius:10px;padding:.8rem 1.2rem;line-height:1.2}
       #step2[hidden]{display:none}
       #step2{scroll-margin-top:170px}
-      .chosen{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #fe5b26;border-radius:14px;padding:10px 14px;margin:0 0 16px}
+      .chosen{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #fe5b26;border-radius:10px;padding:10px 14px;margin:0 0 16px}
       .chosen-pic{width:76px;flex:none}
       .chosen-pic svg{width:100%;height:auto;display:block}
       .chosen-text{flex:1;line-height:1.35}
       .chosen-text strong{display:block;font-size:18px}
       .chosen-text span{color:#fe5b26;font-weight:800;font-size:18px}
-      .change-btn{background:#fff;border:2px solid #222;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
-      .book-frame{background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.08);overflow:hidden;border:1px solid #f1e3d6}
+      .change-btn{background:#fff;border:1px solid #000;color:#000;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+      .book-frame{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #fdd1ad}
       .book-frame iframe{display:block;width:100%;height:1000px;border:0}
       .sheet-bar{display:none}
       @media (max-width:767px){
-        .oven-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-        .oven-card{padding:10px 8px 12px}
+        .oven-grid{grid-template-columns:repeat(2,minmax(0,160px));gap:14px}
+        .oven-card{padding:14px 10px 16px}
+        .oven-pic{max-width:118px}
+        .oven-grid>.oven-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px);max-width:160px}
         .oven-name{font-size:15px}
         .oven-hint{font-size:13px}
-        .oven-pick{font-size:15px;padding:9px 8px}
+        .oven-pick{font-size:14px;padding:.65rem 1rem}
         /* on phones the booking step opens full screen, so only one thing scrolls */
         #step2.sheet-open{position:fixed;inset:0;z-index:30000;background:#fff;display:flex;flex-direction:column}
         #step2.sheet-open .chosen,#step2.sheet-open .step-label,#step2.sheet-open h2{display:none}
-        #step2.sheet-open .sheet-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #eee;background:#feebdb;flex:none}
-        .sheet-bar button{background:#fff;border:2px solid #222;border-radius:8px;padding:7px 12px;font-weight:700;font-size:15px;font-family:inherit}
+        #step2.sheet-open .sheet-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #fdd1ad;background:#feebdb;flex:none}
+        .sheet-bar button{background:#fff;border:1px solid #000;color:#000;border-radius:10px;padding:7px 12px;font-weight:700;font-size:15px;font-family:inherit}
         .sheet-bar .sheet-title{flex:1;font-weight:700;font-size:15px;line-height:1.25}
         .sheet-bar .sheet-title span{color:#fe5b26}
         #step2.sheet-open .book-frame{flex:1;border-radius:0;border:0;box-shadow:none}
@@ -171,9 +177,9 @@ CSS = '''    <style>
         body.sheet-lock{overflow:hidden}
       }
       .book-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
-      .book-help div{background:#feebdb;border-radius:12px;padding:20px}
+      .book-help div{background:#feebdb;border-radius:10px;padding:20px}
       .book-help h2{font-size:19px;margin:0 0 8px}
-      .book-help p{margin:0;line-height:1.55;color:#444}
+      .book-help p{margin:0;line-height:1.55;color:#333}
       .book-help a{color:#fe5b26;font-weight:700}
     </style>'''
 
