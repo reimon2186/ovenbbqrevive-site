@@ -438,3 +438,6 @@
   #cs-navigation .cs-li-link:before { display: none; }
   #cs-navigation.cs-active:before { top: 100%; }
 }
+
+/* Book Online link in the main menu */
+#cs-navigation .cs-li-link.cs-book { color: #fe5b26; font-weight: 700; }
