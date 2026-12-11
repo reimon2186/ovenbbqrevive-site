@@ -111,16 +111,19 @@ def builtin(brand, names, burners):
 
 
 # ---- Built-in (outdoor kitchen) stainless barbecues
-builtin('Beefeater', 'Signature 2000E 4 burner built-in | Signature 2000ES 4 burner built-in | Signature 3000E 4 burner built-in | Signature 3000S 4 burner built-in | 1100S 4 burner built-in | 1100E 4 burner built-in | 1200S 4 burner built-in | 1200E 4 burner built-in | 1500 Series 4 burner built-in | 7000 Classic 4 burner built-in | 7000 Premium 4 burner built-in | 1200E 3 burner built-in | 1200S 3 burner built-in', 4)
+builtin('Beefeater', 'Signature 2000E 4 burner built-in | Signature 2000ES 4 burner built-in | Signature 3000E 4 burner built-in | Signature 3000S 4 burner built-in | 1100S 4 burner built-in | 1100E 4 burner built-in | 1200S 4 burner built-in | 1200E 4 burner built-in | 1500 Series 4 burner built-in | 7000 Classic 4 burner built-in | 7000 Premium 4 burner built-in', 4)
+builtin('Beefeater', '1200E 3 burner built-in | 1200S 3 burner built-in', 3)
 builtin('Beefeater', 'Signature 2000E 5 burner built-in | Signature 2000ES 5 burner built-in | Signature 3000E 5 burner built-in | Signature 3000S 5 burner built-in | Signature SL4000 5 burner built-in | 1100S 5 burner built-in | 1100E 5 burner built-in | 1200S 5 burner built-in | 1200E 5 burner built-in | 1500 Series 5 burner built-in | 1600S 5 burner built-in | 7000 Classic 5 burner built-in | 7000 Premium 5 burner built-in', 5)
 builtin('Beefeater', 'Signature ProLine 6 burner built-in', 6)
 builtin('Napoleon', 'Built-in 500 Series 32 (BI32) | Built-in 700 Series 32 (BIG32) | Built-in Prestige 500 | Built-in Prestige PRO 500', 4)
 builtin('Napoleon', 'Built-in 700 Series 38 (BIG38)', 5)
 builtin('Napoleon', 'Built-in 700 Series 44 (BIG44) | Built-in Prestige PRO 665', 6)
-builtin('Bull', 'Steer built-in | Outlaw built-in | Lonestar built-in | Lonestar Select built-in | Angus built-in', 4)
+builtin('Bull', 'Steer built-in', 3)
+builtin('Bull', 'Outlaw built-in | Lonestar built-in | Lonestar Select built-in | Angus built-in', 4)
 builtin('Bull', 'Brahma built-in', 5)
 builtin('Bull', 'Diablo built-in', 6)
-builtin('Whistler', 'Burford 3 built-in | Burford 4 built-in', 4)
+builtin('Whistler', 'Burford 3 built-in', 3)
+builtin('Whistler', 'Burford 4 built-in', 4)
 builtin('Whistler', 'Burford 5 built-in', 5)
 builtin('Weber', 'Summit S-460 built-in', 4)
 builtin('Weber', 'Summit S-660 built-in', 6)
