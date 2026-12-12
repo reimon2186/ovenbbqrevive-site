@@ -163,17 +163,29 @@ def bbq_portable(burners):
 
 
 def bbq_kettle():
+    """Classic Weber-style kettle: domed lid with top handle and vent, round bowl, three legs, ash catcher, two wheels."""
     b = ''
-    b += f'<line x1="62" y1="96" x2="50" y2="128" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
-    b += f'<line x1="98" y1="96" x2="110" y2="128" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
-    b += f'<line x1="80" y1="100" x2="80" y2="126" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
-    b += f'<circle cx="50" cy="128" r="5" fill="#fff" stroke="{INK}" stroke-width="3"/>'
-    b += f'<circle cx="110" cy="128" r="5" fill="#fff" stroke="{INK}" stroke-width="3"/>'
-    b += f'<path d="M38 66 A42 38 0 0 0 122 66 Z" fill="#fff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
-    b += f'<path d="M38 64 A42 40 0 0 1 122 64 Z" fill="{GLASS}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
-    b += f'<line x1="66" y1="22" x2="94" y2="22" stroke="{ORANGE}" stroke-width="5" stroke-linecap="round"/>'
-    b += f'<line x1="70" y1="22" x2="70" y2="27" stroke="{INK}" stroke-width="2"/><line x1="90" y1="22" x2="90" y2="27" stroke="{INK}" stroke-width="2"/>'
-    b += f'<line x1="36" y1="65" x2="124" y2="65" stroke="{INK}" stroke-width="3"/>'
+    # legs, ash catcher and wheels behind the bowl
+    b += f'<line x1="60" y1="92" x2="44" y2="126" stroke="{INK}" stroke-width="3.5" stroke-linecap="round"/>'
+    b += f'<line x1="100" y1="92" x2="116" y2="126" stroke="{INK}" stroke-width="3.5" stroke-linecap="round"/>'
+    b += f'<line x1="80" y1="98" x2="80" y2="128" stroke="{INK}" stroke-width="3.5" stroke-linecap="round"/>'
+    b += f'<ellipse cx="80" cy="112" rx="26" ry="5" fill="{PEACH}" stroke="{INK}" stroke-width="2.5"/>'
+    b += f'<circle cx="44" cy="127" r="6" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<circle cx="116" cy="127" r="6" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<circle cx="80" cy="129" r="2.5" fill="{INK}"/>'
+    # bowl
+    b += f'<path d="M36 60 L124 60 A44 40 0 0 1 80 100 A44 40 0 0 1 36 60 Z" fill="#fff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    b += f'<path d="M48 66 L112 66 A34 26 0 0 1 80 90 A34 26 0 0 1 48 66 Z" fill="{GLASS}"/>'
+    # bowl side handles
+    b += f'<rect x="26" y="62" width="12" height="5" rx="2.5" fill="{INK}"/><rect x="122" y="62" width="12" height="5" rx="2.5" fill="{INK}"/>'
+    # lid
+    b += f'<path d="M38 58 A42 38 0 0 1 122 58 Z" fill="#fff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    b += f'<path d="M50 54 A31 26 0 0 1 110 54 Z" fill="{GLASS}"/>'
+    b += f'<rect x="34" y="56" width="92" height="6" rx="3" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+    # top handle and vent
+    b += f'<line x1="70" y1="11" x2="70" y2="22" stroke="{INK}" stroke-width="3"/><line x1="90" y1="11" x2="90" y2="22" stroke="{INK}" stroke-width="3"/>'
+    b += f'<line x1="64" y1="10" x2="96" y2="10" stroke="{ORANGE}" stroke-width="5.5" stroke-linecap="round"/>'
+    b += f'<circle cx="101" cy="34" r="4" fill="{PEACH}" stroke="{INK}" stroke-width="2"/>'
     return svg(b)
 
 

@@ -13,7 +13,9 @@ BANDS = {
     'four':   ('Large barbecue (4 burners)',   150, None),
     'xl':     ('Extra-large barbecue (5-6 burners)', 180, None),
     'kettle': ('Charcoal kettle',              70,  None),
-    'kamado': ('Ceramic kamado / egg',         65,  None),
+    'kamado': ('Ceramic kamado / egg',         70,  None),
+    'q_small': ('Weber Q',                     75,  None),
+    'q_large': ('Weber Q, large',              85,  None),
     'budget': ('Budget gas barbecue',          85,  None),
     'bi4':    ('Built-in, up to 4 burners',    150, None),
     'bi5':    ('Built-in, 5 burners',          175, None),
@@ -44,8 +46,10 @@ def other(brand, names, typ, band):
 
 
 # ---- Weber
-gas('Weber', 'Q 1000 | Q 1200 | Q 1200N | Q 2000 | Q 2200 | Q 2200N | Traveler', 1, 'portable')
-gas('Weber', 'Q 3000 | Q 3200', 2, 'portable')
+for n in 'Q 1000 | Q 1200 | Q 1200N | Q 2000 | Q 2200 | Q 2200N | Traveler'.split('|'):
+    M.append(dict(brand='Weber', model=n.strip(), type='portable', burners=1, band='q_small'))
+for n in 'Q 3000 | Q 3200'.split('|'):
+    M.append(dict(brand='Weber', model=n.strip(), type='portable', burners=2, band='q_large'))
 gas('Weber', 'Spirit E-210 | Spirit E-220 | Spirit II E-210', 2)
 gas('Weber', 'Spirit E-310 | Spirit E-315 | Spirit E-320 | Spirit E-325s | Spirit E-330 | Spirit E-335 | Spirit EX-315 | Spirit EX-325s | Spirit II E-310 | Spirit II E-320', 3)
 gas('Weber', 'Spirit E-425s', 4)
