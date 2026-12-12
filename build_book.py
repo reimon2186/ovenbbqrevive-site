@@ -394,6 +394,12 @@ CSS = '''    <style>
       .bbq-result .bbq-meta{color:#333;margin:0 0 4px}
       .bbq-result .oven-price{display:block}
       .bbq-note{font-size:14px;color:#333;line-height:1.5;margin:0 auto 14px;max-width:460px}
+      .bbq-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 4px;text-align:center}
+      .bbq-opt{border:1px solid #fdd1ad;border-radius:10px;padding:16px 14px;display:flex;flex-direction:column;align-items:center}
+      .bbq-opt-main{border-color:#fe5b26}
+      .bbq-opt h4{margin:0;font-size:17px}
+      .bbq-opt .bbq-note{flex:1}
+      .bbq-book.bbq-book-alt{background:#fff;border:1px solid #000}
       .bbq-book{display:inline-block;background:#fe5b26;color:#000;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
       .bbq-again{display:block;margin:12px auto 0;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:15px;padding:.75rem 1.1rem;cursor:pointer}
       .bbq-result{position:relative}
@@ -403,6 +409,7 @@ CSS = '''    <style>
         .what-tabs button{font-size:16px;padding:.8rem 1.1rem}
         .finder{padding:16px}
         .finder-row{grid-template-columns:1fr}
+        .bbq-options{grid-template-columns:1fr}
         .bbq-pick button svg{width:60px;height:53px}
         .bbq-pick{grid-template-columns:repeat(2,minmax(0,150px))}
         .bbq-pick.bbq-burners{grid-template-columns:repeat(3,64px)}
@@ -590,15 +597,29 @@ SCRIPT = r'''        <script>
             var name = m.model ? label(m) : (m.brand ? m.brand + ' ' : '') + TYPE_NAME[m.type] + (m.burners ? ' (' + m.burners + ' burners)' : '');
             if (band.service) {
               bookBtn.href = '#';
-              bookBtn.textContent = 'Book this clean';
+              bookBtn.textContent = 'Book the full clean';
               bookBtn.onclick = function (e) {
                 e.preventDefault();
                 open({ service: band.service, name: name, price: '£' + priceOf(m), key: 'bbq', pic: picFor(m.type, m.burners), focusEl: bookBtn });
               };
             } else {
               bookBtn.onclick = null;
-              bookBtn.textContent = 'Book this clean on WhatsApp';
+              bookBtn.textContent = 'Book the full clean on WhatsApp';
               bookBtn.href = WA + encodeURIComponent('Hi, I\'d like to book a barbecue clean. It\'s a ' + name + ' (£' + priceOf(m) + ' on your website).');
+            }
+            // the £60 Back-to-Cooking Clean, offered for every barbecue
+            var quick = D.bands.quick, quickBtn = document.getElementById('bbq-quick');
+            document.getElementById('bbq-quick-price').textContent = '£' + quick.price;
+            if (quick.service) {
+              quickBtn.href = '#';
+              quickBtn.onclick = function (e) {
+                e.preventDefault();
+                open({ service: quick.service, name: 'Back-to-Cooking Clean: ' + name, price: '£' + quick.price, key: 'bbq', pic: picFor(m.type, m.burners), focusEl: quickBtn });
+              };
+            } else {
+              quickBtn.onclick = null;
+              quickBtn.textContent = 'Book the quick clean on WhatsApp';
+              quickBtn.href = WA + encodeURIComponent('Hi, I\'d like to book a Back-to-Cooking Clean (£' + quick.price + ') for my ' + name + '.');
             }
             cameFrom = estimateOnly ? unsure : finder;
             results.innerHTML = '';
@@ -745,9 +766,20 @@ MAIN = f'''        <main class="book-main">
                     <span class="oven-pic" id="bbq-pic"></span>
                     <h3 id="bbq-name"></h3>
                     <p class="bbq-meta" id="bbq-meta"></p>
-                    <span class="oven-price" id="bbq-price"></span>
-                    <p class="bbq-note" id="bbq-note"></p>
-                    <a class="bbq-book" id="bbq-book" href="#">Book this clean</a>
+                    <div class="bbq-options">
+                        <div class="bbq-opt bbq-opt-main">
+                            <h4>Full deep clean</h4>
+                            <span class="oven-price" id="bbq-price"></span>
+                            <p class="bbq-note" id="bbq-note"></p>
+                            <a class="bbq-book" id="bbq-book" href="#">Book the full clean</a>
+                        </div>
+                        <div class="bbq-opt">
+                            <h4>Back-to-Cooking Clean</h4>
+                            <span class="oven-price" id="bbq-quick-price"></span>
+                            <p class="bbq-note">Not a full deep clean, just ready to cook on. We clean the grates to perfection, scrape off the thickest build-up, vacuum it all out with our industrial vacuum and empty the trays.</p>
+                            <a class="bbq-book bbq-book-alt" id="bbq-quick" href="#">Book the quick clean</a>
+                        </div>
+                    </div>
                     <button type="button" class="bbq-again" id="bbq-again">Not your barbecue? Go back and choose again</button>
                 </div>
 

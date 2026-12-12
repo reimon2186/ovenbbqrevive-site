@@ -20,6 +20,7 @@ BANDS = {
     'bi4':    ('Built-in, up to 4 burners',    150, None),
     'bi5':    ('Built-in, 5 burners',          175, None),
     'bi6':    ('Built-in, 6 burners',          200, None),
+    'quick':  ('Back-to-Cooking Clean (any barbecue)', 60, None),
 }
 
 BUILTIN_BAND = {3: 'bi4', 4: 'bi4', 5: 'bi5', 6: 'bi6'}
