@@ -386,6 +386,7 @@ CSS = '''    <style>
       .bbq-pick button svg{width:74px;height:65px}
       .bbq-pick button[aria-pressed=true],.bbq-pick button:hover{border-color:#fe5b26;box-shadow:0 3px 0 #fe5b26}
       .bbq-pick.bbq-burners{grid-template-columns:repeat(6,56px)}
+      .bbq-pick.bbq-burners.four{grid-template-columns:repeat(4,56px)}
       .bbq-burners button{padding:.7rem 0}
       .bbq-result{background:#fff;border:1px solid #fe5b26;border-radius:10px;padding:20px;margin:0 0 22px}
       .bbq-result .oven-pic{margin:0 auto 6px;max-width:170px}
@@ -405,6 +406,7 @@ CSS = '''    <style>
         .bbq-pick button svg{width:60px;height:53px}
         .bbq-pick{grid-template-columns:repeat(2,minmax(0,150px))}
         .bbq-pick.bbq-burners{grid-template-columns:repeat(3,64px)}
+        .bbq-pick.bbq-burners.four{grid-template-columns:repeat(4,64px)}
       }
       .book-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
       .book-help div{background:#feebdb;border-radius:10px;padding:20px}
@@ -640,9 +642,10 @@ SCRIPT = r'''        <script>
               document.querySelectorAll('#bbq-types button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
               var type = btn.dataset.type;
               if (type === 'gas' || type === 'builtin') {
-                var max = 6;
+                var max = 6, min = type === 'builtin' ? 3 : 1;   // built-ins start at 3 burners
                 burnerBox.innerHTML = '';
-                for (var n = 1; n <= max; n++) {
+                burnerBox.classList.toggle('four', type === 'builtin');
+                for (var n = min; n <= max; n++) {
                   (function (n) {
                     var b = document.createElement('button');
                     b.type = 'button'; b.textContent = n === 6 ? '6+' : n;

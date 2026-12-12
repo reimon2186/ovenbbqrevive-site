@@ -22,7 +22,7 @@ BANDS = {
     'bi6':    ('Built-in, 6 burners',          200, None),
 }
 
-BUILTIN_BAND = {1: 'bi4', 2: 'bi4', 3: 'bi4', 4: 'bi4', 5: 'bi5', 6: 'bi6'}
+BUILTIN_BAND = {3: 'bi4', 4: 'bi4', 5: 'bi5', 6: 'bi6'}
 
 # what a gas barbecue costs by burner count, used for "other model" too
 GAS_BAND = {1: 'small', 2: 'medium', 3: 'three', 4: 'four', 5: 'xl', 6: 'xl'}
