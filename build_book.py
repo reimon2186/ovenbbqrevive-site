@@ -671,7 +671,7 @@ SCRIPT = r'''        <script>
             if (!fromHistory) { try { history.back(); } catch (e) {} }
           }
           document.getElementById('bbq-back').addEventListener('click', function () { back(false); });
-          window.addEventListener('popstate', function () { if (!box.classList.contains('hidden') && step2.hidden) back(true); });
+          window.addEventListener('popstate', function (e) { if (e.state && e.state.bbqResult) return; if (!box.classList.contains('hidden') && step2.hidden) back(true); });
 
           function reset() {
             box.classList.add('hidden');

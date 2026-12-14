@@ -7,20 +7,20 @@ Band prices are DRAFTS until Ramon confirms them.
 
 # band id: (label, draft price, Trafft service id once created, or None)
 BANDS = {
-    'small':  ('Small barbecue',               80,  None),
-    'medium': ('Medium barbecue',              100, None),
-    'three':  ('Large barbecue (3 burners)',   120, None),
-    'four':   ('Large barbecue (4 burners)',   150, None),
-    'xl':     ('Extra-large barbecue (5-6 burners)', 180, None),
-    'kettle': ('Charcoal kettle',              70,  None),
-    'kamado': ('Ceramic kamado / egg',         70,  None),
-    'q_small': ('Weber Q',                     75,  None),
-    'q_large': ('Weber Q, large',              85,  None),
-    'budget': ('Budget gas barbecue',          85,  None),
-    'bi4':    ('Built-in, up to 4 burners',    150, None),
-    'bi5':    ('Built-in, 5 burners',          175, None),
-    'bi6':    ('Built-in, 6 burners',          200, None),
-    'quick':  ('Back-to-Cooking Clean (any barbecue)', 60, None),
+    'small':  ('Small barbecue',               80,  16),
+    'medium': ('Medium barbecue',              100, 18),
+    'three':  ('Large barbecue (3 burners)',   120, 19),
+    'four':   ('Large barbecue (4 burners)',   150, 20),
+    'xl':     ('Extra-large barbecue (5-6 burners)', 180, 22),
+    'kettle': ('Charcoal kettle',              70,  14),
+    'kamado': ('Ceramic kamado / egg',         70,  14),
+    'q_small': ('Weber Q',                     75,  15),
+    'q_large': ('Weber Q, large',              85,  17),
+    'budget': ('Budget gas barbecue',          85,  17),
+    'bi4':    ('Built-in, up to 4 burners',    150, 20),
+    'bi5':    ('Built-in, 5 burners',          175, 21),
+    'bi6':    ('Built-in, 6 burners',          200, 23),
+    'quick':  ('Back-to-Cooking Clean (any barbecue)', 60, 13),
 }
 
 BUILTIN_BAND = {3: 'bi4', 4: 'bi4', 5: 'bi5', 6: 'bi6'}
