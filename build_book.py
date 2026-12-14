@@ -823,7 +823,7 @@ MAIN = f'''        <main class="book-main">
                         <p style="margin:12px 0 4px;font-weight:700">How many burners? Count the knobs on the front (not the side burner).</p>
                         <div class="bbq-pick bbq-burners" id="bbq-burners"></div>
                     </div>
-                    <a class="wa" href="https://wa.me/447592463745?text=Hi%2C%20here%27s%20a%20photo%20of%20my%20barbecue.%20Could%20you%20give%20me%20a%20price%20to%20clean%20it%3F"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366"/><path d="M9.1 7.2c.3-.3.8-.3 1 0l1.3 1.5c.3.3.3.7 0 1l-.6.7c.6 1.3 1.6 2.3 2.9 2.9l.7-.6c.3-.3.7-.3 1 0l1.5 1.3c.3.3.3.7 0 1l-.8.8c-.6.6-1.5.8-2.3.4-2.6-1.2-4.6-3.2-5.8-5.8-.4-.8-.2-1.7.4-2.3z" fill="#fff"/></svg>Or send us a photo on WhatsApp for a price</a>
+                    <a class="wa" href="https://wa.me/447592463745?text=Hi%2C%20here%27s%20a%20photo%20of%20my%20barbecue.%20Could%20you%20give%20me%20a%20price%20to%20clean%20it%3F"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366"/><path d="M9.1 7.2c.3-.3.8-.3 1 0l1.3 1.5c.3.3.3.7 0 1l-.6.7c.6 1.3 1.6 2.3 2.9 2.9l.7-.6c.3-.3.7-.3 1 0l1.5 1.3c.3.3.3.7 0 1l-.8.8c-.6.6-1.5.8-2.3.4-2.6-1.2-4.6-3.2-5.8-5.8-.4-.8-.2-1.7.4-2.3z" fill="#fff"/></svg>Or send us a photo on WhatsApp</a>
                 </div>
             </section>
 
