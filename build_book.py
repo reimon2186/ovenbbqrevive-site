@@ -308,10 +308,20 @@ BBQ_JSON = json.dumps({
 }, separators=(',', ':')).replace('</', '<\\/')
 
 CSS = '''    <style>
-      .book-main{max-width:1080px;margin:0 auto;padding:clamp(20px,3vw,36px) 16px 60px;font-family:Montserrat,Arial,sans-serif;color:#000;background:#feebdb;box-shadow:0 0 0 100vmax #feebdb;clip-path:inset(0 -100vmax)}
-      main.book-main h1{text-align:center;font-size:clamp(24px,1.2rem + 2.2vw,42px)!important;line-height:1.15;margin:0 0 10px}
-      main.book-main .book-intro{text-align:center;font-size:clamp(15px,0.8rem + 0.45vw,18px)!important;line-height:1.6;color:#000;max-width:720px;margin:0 auto 20px}
-      .book-points{display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;gap:10px 28px;list-style:none;padding:0;margin:0 auto 30px;font-weight:600;font-size:clamp(14px,0.75rem + 0.3vw,16px)}
+      .book-main{max-width:1080px;margin:0 auto;padding:0 16px;font-family:Montserrat,Arial,sans-serif;color:#000;background:#feebdb;box-shadow:0 0 0 100vmax #feebdb;clip-path:inset(0 -100vmax)}
+      main.book-main h1{text-align:center;color:#fe5b26;font-size:clamp(24px,1.2rem + 2.2vw,42px)!important;line-height:1.15;margin:0 0 14px}
+      .book-intro .code{color:#fe5b26}
+      .wa-icon{width:24px;height:24px;flex:none;background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
+      .bbq-book{align-items:center;gap:10px}
+      .open-inner{max-width:760px;margin:0 auto}
+      #bbq .not-sure.band-open{text-align:center}
+      #bbq .not-sure.band-open .bbq-pick{max-width:none}
+      .band{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding:clamp(32px,5vw,60px) 0}
+      .band-hero{--band:#fff;padding-top:clamp(40px,6vw,76px);margin-bottom:clamp(28px,4vw,44px)}
+      .band-help{--band:#fdd1ad;margin-top:0}
+      .band-open{--band:#fffaf6;margin-top:clamp(36px,5vw,64px)}
+      main.book-main .book-intro{text-align:center;font-size:clamp(15px,0.8rem + 0.45vw,18px)!important;line-height:1.6;color:#000;max-width:720px;margin:0 auto 24px;padding:0 clamp(8px,4vw,28px)}
+      .book-points{display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;gap:10px 28px;list-style:none;padding:0;margin:0 auto;font-weight:600;font-size:clamp(14px,0.75rem + 0.3vw,16px)}
       .book-points li{width:auto!important;margin:0!important;padding:0!important;white-space:nowrap;text-align:left}
       @media (max-width:900px){.book-points{grid-template-columns:repeat(2,max-content);gap:10px 32px}}
       @media (max-width:520px){.book-points{grid-template-columns:max-content}}
@@ -334,11 +344,12 @@ CSS = '''    <style>
       .oven-price{font-weight:800;font-size:22px;color:#fe5b26;margin:4px 0 6px}
       .oven-hint{font-size:14px;line-height:1.45;color:#333;flex:1}
       .oven-pick{margin-top:14px;display:inline-block;background:#fe5b26;color:#fff;font-weight:700;border-radius:10px;padding:.7rem 1.2rem;font-size:15px;line-height:1}
-      .not-sure{background:#fff;border:1px solid #fdd1ad;border-radius:10px;padding:20px 22px;margin:4px 0 30px}
+      .not-sure{border-radius:0}
+      .not-sure h3{font-size:clamp(19px,1rem + 0.5vw,24px)!important}
       .not-sure h3{margin:0 0 10px;font-size:19px}
       .not-sure ul{margin:0;padding-left:20px;line-height:1.6}
       .not-sure li{margin-bottom:6px}
-      .not-sure .wa{display:inline-block;margin-top:12px;background:#fe5b26;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:.8rem 1.2rem;line-height:1.2}
+      .not-sure .wa{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:#fe5b26;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:.8rem 1.2rem;line-height:1.2}
       #step2[hidden]{display:none}
       #step2{scroll-margin-top:170px}
       .chosen{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #fe5b26;border-radius:10px;padding:10px 14px;margin:0 0 16px}
@@ -408,7 +419,7 @@ CSS = '''    <style>
       .bbq-book.bbq-book-alt{background:#fff;color:#000;border:1px solid #000}
       .bbq-book:hover,.not-sure .wa:hover{background:rgba(254,91,38,.78)}
       .bbq-book.bbq-book-alt:hover{background:#feebdb}
-      .bbq-book{display:inline-block;transition:background .15s;background:#fe5b26;color:#fff;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
+      .bbq-book{display:inline-flex;justify-content:center;transition:background .15s;background:#fe5b26;color:#fff;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
       .bbq-again{display:block;margin:12px auto 0;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:15px;padding:.75rem 1.1rem;cursor:pointer}
       .bbq-result{position:relative}
       .bbq-back{display:block;margin:0 0 8px;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:16px;padding:.6rem 1rem;cursor:pointer}
@@ -423,10 +434,10 @@ CSS = '''    <style>
         .bbq-pick.bbq-burners{grid-template-columns:repeat(3,64px)}
         .bbq-pick.bbq-burners.four{grid-template-columns:repeat(4,64px)}
       }
-      .book-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
-      .book-help div{background:#fff;border:1px solid #fdd1ad;border-radius:10px;padding:20px}
+      .book-help{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(24px,4vw,48px)}
+      .book-help>div{width:300px;max-width:100%;box-sizing:border-box;text-align:center;padding:0 6px}
       .book-help h2{font-size:19px;margin:0 0 8px}
-      .book-help p{margin:0;line-height:1.55;color:#333}
+      .book-help p{margin:0;line-height:1.55;color:#000}
       .book-help a{color:#fe5b26;font-weight:700}
     </style>'''
 
@@ -434,6 +445,7 @@ SCRIPT = r'''        <script>
         (function () {
           var BASE = 'https://ovenbbqrevive.trafft.com/booking?service=';
           var WA = 'https://wa.me/447592463745?text=';
+          var WA_ICON = '<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366"/><path d="M9.1 7.2c.3-.3.8-.3 1 0l1.3 1.5c.3.3.3.7 0 1l-.6.7c.6 1.3 1.6 2.3 2.9 2.9l.7-.6c.3-.3.7-.3 1 0l1.5 1.3c.3.3.3.7 0 1l-.8.8c-.6.6-1.5.8-2.3.4-2.6-1.2-4.6-3.2-5.8-5.8-.4-.8-.2-1.7.4-2.3z" fill="#fff"/></svg>';
           var step1 = document.getElementById('step1');
           var bbq = document.getElementById('bbq');
           var step2 = document.getElementById('step2');
@@ -612,7 +624,7 @@ SCRIPT = r'''        <script>
               };
             } else {
               bookBtn.onclick = null;
-              bookBtn.textContent = 'Book the full clean on WhatsApp';
+              bookBtn.innerHTML = WA_ICON + 'Book the full clean on WhatsApp';
               bookBtn.href = WA + encodeURIComponent('Hi, I\'d like to book a barbecue clean. It\'s a ' + name + ' (£' + priceOf(m) + ' on your website).');
             }
             // the £60 Back-to-Cooking Clean, offered for every barbecue
@@ -626,7 +638,7 @@ SCRIPT = r'''        <script>
               };
             } else {
               quickBtn.onclick = null;
-              quickBtn.textContent = 'Book the quick clean on WhatsApp';
+              quickBtn.innerHTML = WA_ICON + 'Book the quick clean on WhatsApp';
               quickBtn.href = WA + encodeURIComponent('Hi, I\'d like to book a Back-to-Cooking Clean (£' + quick.price + ') for my ' + name + '.');
             }
             cameFrom = estimateOnly ? unsure : finder;
@@ -707,10 +719,11 @@ pic_gas, pic_builtin, pic_kettle = BBQ_DRAW['gas3'], BBQ_DRAW['builtin4'], BBQ_D
 pic_kamado, pic_pellet, pic_smoker = BBQ_DRAW['kamado'], BBQ_DRAW['pellet'], BBQ_DRAW['smoker']
 
 MAIN = f'''        <main class="book-main">
+          <div class="band band-hero">
             <h1>Book your oven clean online</h1>
-            <p class="book-intro">Pick the picture that looks like your oven, then choose a day. It takes a couple of minutes, and we'll give you a ring when we're on the way. <span class="jan-note">Booking for January? Use code <strong>JAN10</strong> for £10 off.</span></p>
+            <p class="book-intro">Pick the picture that looks like your oven, then choose a day. It takes a couple of minutes, and we'll give you a ring when we're on the way. <span class="jan-note">Booking for January? Use code <span class="code">JAN10</span> for £10 off.</span></p>
             <div class="what-tabs" role="tablist" aria-label="What needs cleaning?">
-                <button type="button" role="tab" aria-selected="true" data-tab="step1">An oven</button>
+                <button type="button" role="tab" aria-selected="true" data-tab="step1">An Oven</button>
                 <button type="button" role="tab" aria-selected="false" data-tab="bbq">A BBQ</button>
             </div>
 
@@ -720,6 +733,7 @@ MAIN = f'''        <main class="book-main">
                 <li>Cash or card on the day</li>
                 <li>Over 190 five-star reviews</li>
             </ul>
+          </div>
 
             <section id="step1" aria-labelledby="step1-title">
                 <span class="step-label">STEP 1 OF 2</span>
@@ -741,15 +755,17 @@ MAIN = f'''        <main class="book-main">
 {premium}
                 </div>
 
-                <div class="not-sure">
+                <div class="not-sure band band-open">
+                  <div class="open-inner">
                     <h3>Not sure which one you've got?</h3>
                     <ul>
-                        <li><strong>Double oven or single + combi?</strong> If there are two control panels (one on each part), it's a <strong>single oven + combi microwave</strong>. If one control panel works both doors, it's a <strong>double oven</strong>.</li>
+                        <li><strong>Double oven or single + combi?</strong> If there are two control panels (one on each part), it's a single oven + combi microwave. If one control panel works both doors, it's a double oven.</li>
                         <li><strong>Double oven or range cooker?</strong> A range cooker stands on its own, is wider (usually 90 to 110cm) and has the hob on top. A double oven is fitted into your kitchen units.</li>
                         <li><strong>Range cooker:</strong> count the oven doors on the front, including the grill door. Don't count a storage drawer at the bottom.</li>
                         <li><strong>Hob or extractor?</strong> You can add those on the next step.</li>
                     </ul>
-                    <a class="wa" href="https://wa.me/447592463745?text=Hi%2C%20here%27s%20a%20photo%20of%20my%20oven.%20Which%20one%20should%20I%20book%3F">Still not sure? WhatsApp us a photo</a>
+                    <a class="wa" href="https://wa.me/447592463745?text=Hi%2C%20here%27s%20a%20photo%20of%20my%20oven.%20Which%20one%20should%20I%20book%3F"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366"/><path d="M9.1 7.2c.3-.3.8-.3 1 0l1.3 1.5c.3.3.3.7 0 1l-.6.7c.6 1.3 1.6 2.3 2.9 2.9l.7-.6c.3-.3.7-.3 1 0l1.5 1.3c.3.3.3.7 0 1l-.8.8c-.6.6-1.5.8-2.3.4-2.6-1.2-4.6-3.2-5.8-5.8-.4-.8-.2-1.7.4-2.3z" fill="#fff"/></svg>Still not sure? Send us a photo on WhatsApp</a>
+                  </div>
                 </div>
             </section>
 
@@ -791,7 +807,7 @@ MAIN = f'''        <main class="book-main">
                     <button type="button" class="bbq-again" id="bbq-again">Not your barbecue? Go back and choose again</button>
                 </div>
 
-                <div class="not-sure" id="bbq-unsure">
+                <div class="not-sure band band-open" id="bbq-unsure">
                     <h3>Can't find yours?</h3>
                     <p style="margin:0 0 6px">Tap the one that looks most like it.</p>
                     <div class="bbq-pick" id="bbq-types">
@@ -806,7 +822,7 @@ MAIN = f'''        <main class="book-main">
                         <p style="margin:12px 0 4px;font-weight:700">How many burners? Count the knobs on the front (not the side burner).</p>
                         <div class="bbq-pick bbq-burners" id="bbq-burners"></div>
                     </div>
-                    <a class="wa" href="https://wa.me/447592463745?text=Hi%2C%20here%27s%20a%20photo%20of%20my%20barbecue.%20Could%20you%20give%20me%20a%20price%20to%20clean%20it%3F">Or WhatsApp us a photo for a price</a>
+                    <a class="wa" href="https://wa.me/447592463745?text=Hi%2C%20here%27s%20a%20photo%20of%20my%20barbecue.%20Could%20you%20give%20me%20a%20price%20to%20clean%20it%3F"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366"/><path d="M9.1 7.2c.3-.3.8-.3 1 0l1.3 1.5c.3.3.3.7 0 1l-.6.7c.6 1.3 1.6 2.3 2.9 2.9l.7-.6c.3-.3.7-.3 1 0l1.5 1.3c.3.3.3.7 0 1l-.8.8c-.6.6-1.5.8-2.3.4-2.6-1.2-4.6-3.2-5.8-5.8-.4-.8-.2-1.7.4-2.3z" fill="#fff"/></svg>Or send us a photo on WhatsApp for a price</a>
                 </div>
             </section>
 
@@ -827,14 +843,14 @@ MAIN = f'''        <main class="book-main">
                 </div>
             </section>
 
-            <div class="book-help">
+            <div class="book-help band band-help">
                 <div>
-                    <h2>Barbecue repairs?</h2>
+                    <h2>BBQ repairs?</h2>
                     <p>For repairs, text a photo to <a href="tel:+447592463745">07592 463745</a> or <a href="contactus">send us a message</a> and we'll quote you the same day.</p>
                 </div>
                 <div>
                     <h2>Oven not working?</h2>
-                    <p>For repairs, see <a href="oven-repairs">oven repairs</a> or call <a href="tel:+447592463745">07592 463745</a>. Ramon will look at the model and get back to you with a price.</p>
+                    <p>For repairs, see <a href="oven-repairs">Oven Repairs</a> or call <a href="tel:+447592463745">07592 463745</a>. Ramon will look at the model and get back to you with a price.</p>
                 </div>
                 <div>
                     <h2>Rather talk to someone?</h2>
