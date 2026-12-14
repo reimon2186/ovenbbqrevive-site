@@ -42,8 +42,8 @@ def touch_strip(x, y, w):
     dw = min(34, w - 2 * (9 + n * 8) - 6)
     s = f'<rect x="{x+w/2-dw/2}" y="{y-5}" width="{dw}" height="10" rx="2" fill="{INK}"/>'
     for i in range(n):
-        s += f'<rect x="{x+9+i*8}" y="{y-3}" width="6" height="6" rx="1" fill="{PEACH}" stroke="{INK}" stroke-width="1"/>'
-        s += f'<rect x="{x+w-9-n*8+2+i*8}" y="{y-3}" width="6" height="6" rx="1" fill="{PEACH}" stroke="{INK}" stroke-width="1"/>'
+        s += f'<rect x="{x+9+i*8}" y="{y-3}" width="6" height="6" rx="1" fill="{INK}"/>'
+        s += f'<rect x="{x+w-9-n*8+2+i*8}" y="{y-3}" width="6" height="6" rx="1" fill="{INK}"/>'
     return s
 
 
@@ -308,10 +308,13 @@ BBQ_JSON = json.dumps({
 }, separators=(',', ':')).replace('</', '<\\/')
 
 CSS = '''    <style>
-      .book-main{max-width:1080px;margin:0 auto;padding:32px 16px 60px;font-family:Montserrat,Arial,sans-serif;color:#000}
-      .book-main h1{text-align:center;font-size:clamp(26px,4vw,40px);margin:0 0 10px}
-      .book-intro{text-align:center;font-size:17px;line-height:1.6;color:#333;max-width:720px;margin:0 auto 14px}
-      .book-points{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;list-style:none;padding:0;margin:0 0 26px;font-weight:600;font-size:15px}
+      .book-main{max-width:1080px;margin:0 auto;padding:clamp(20px,3vw,36px) 16px 60px;font-family:Montserrat,Arial,sans-serif;color:#000;background:#feebdb;box-shadow:0 0 0 100vmax #feebdb;clip-path:inset(0 -100vmax)}
+      main.book-main h1{text-align:center;font-size:clamp(24px,1.2rem + 2.2vw,42px)!important;line-height:1.15;margin:0 0 10px}
+      main.book-main .book-intro{text-align:center;font-size:clamp(15px,0.8rem + 0.45vw,18px)!important;line-height:1.6;color:#000;max-width:720px;margin:0 auto 20px}
+      .book-points{display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;gap:10px 28px;list-style:none;padding:0;margin:0 auto 30px;font-weight:600;font-size:clamp(14px,0.75rem + 0.3vw,16px)}
+      .book-points li{width:auto!important;margin:0!important;padding:0!important;white-space:nowrap;text-align:left}
+      @media (max-width:900px){.book-points{grid-template-columns:repeat(2,max-content);gap:10px 32px}}
+      @media (max-width:520px){.book-points{grid-template-columns:max-content}}
       .book-points li:before{content:"\\2713";color:#fe5b26;font-weight:800;margin-right:6px}
       #step1{text-align:center;max-width:1014px;margin:0 auto}
       #step1 .not-sure{text-align:left}
@@ -319,16 +322,19 @@ CSS = '''    <style>
       .book-main h2{font-size:clamp(21px,3vw,28px);margin:0 0 6px}
       .step-sub{margin:0 0 18px;color:#333;line-height:1.5}
       .oven-group{text-align:center;margin:0 0 14px;font-size:17px;color:#000;font-weight:700}
-      .oven-grid{display:grid;grid-template-columns:repeat(auto-fit,190px);justify-content:center;gap:16px;margin-bottom:30px}
+      .oven-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:30px}
+      .oven-grid>.oven-card{width:190px;box-sizing:border-box}
       .oven-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid #fdd1ad;border-radius:10px;padding:16px 14px 18px;cursor:pointer;font-family:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
-      .oven-card:hover,.oven-card:focus-visible{border-color:#fe5b26;box-shadow:0 4px 0 #fe5b26;transform:translateY(-2px);outline:none}
+      .oven-card:hover,.oven-card:focus-visible{border-color:#fe5b26;outline:none}
+      .oven-card:hover .oven-pick,.oven-card:focus-visible .oven-pick{background:rgba(254,91,38,.78)}
+      .oven-pick{transition:background .15s}
       .oven-pic{width:100%;max-width:150px;aspect-ratio:160/140;display:block;margin-bottom:8px}
       .oven-pic svg{width:100%;height:100%;display:block}
       .oven-name{font-weight:700;font-size:17px;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
       .oven-price{font-weight:800;font-size:22px;color:#fe5b26;margin:4px 0 6px}
       .oven-hint{font-size:14px;line-height:1.45;color:#333;flex:1}
       .oven-pick{margin-top:14px;display:inline-block;background:#fe5b26;color:#fff;font-weight:700;border-radius:10px;padding:.7rem 1.2rem;font-size:15px;line-height:1}
-      .not-sure{background:#feebdb;border-radius:10px;padding:20px 22px;margin:4px 0 30px}
+      .not-sure{background:#fff;border:1px solid #fdd1ad;border-radius:10px;padding:20px 22px;margin:4px 0 30px}
       .not-sure h3{margin:0 0 10px;font-size:19px}
       .not-sure ul{margin:0;padding-left:20px;line-height:1.6}
       .not-sure li{margin-bottom:6px}
@@ -346,10 +352,10 @@ CSS = '''    <style>
       .book-frame iframe{display:block;width:100%;height:1000px;border:0}
       .sheet-bar{display:none}
       @media (max-width:767px){
-        .oven-grid{grid-template-columns:repeat(2,minmax(0,160px));gap:14px}
-        .oven-card{padding:14px 10px 16px}
-        .oven-pic{max-width:118px}
-        .oven-grid>.oven-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px);max-width:160px}
+        .oven-grid{flex-direction:column;align-items:center;gap:14px}
+        .oven-grid>.oven-card{width:100%;max-width:340px;padding:16px 16px 18px}
+        .oven-pic{max-width:140px}
+        .oven-name{min-height:0}
         .oven-name{font-size:15px}
         .oven-hint{font-size:13px}
         .oven-pick{font-size:14px;padding:.65rem 1rem}
@@ -364,7 +370,7 @@ CSS = '''    <style>
         #step2.sheet-open .book-frame iframe{height:100%}
         body.sheet-lock{overflow:hidden}
       }
-      .what-tabs{display:flex;justify-content:center;gap:12px;margin:0 0 28px}
+      .what-tabs{display:flex;justify-content:center;gap:12px;margin:0 0 22px}
       .what-tabs button{font-family:inherit;font-size:17px;font-weight:700;background:#fff;color:#000;border:1px solid #fe5b26;border-radius:10px;padding:.85rem 1.6rem;cursor:pointer}
       .what-tabs button[aria-selected=true]{background:#fe5b26;color:#fff}
       #bbq{text-align:center;max-width:760px;margin:0 auto}
@@ -384,7 +390,7 @@ CSS = '''    <style>
       .bbq-pick{display:grid;grid-template-columns:repeat(3,minmax(0,160px));justify-content:center;gap:10px;margin:10px 0 4px}
       .bbq-pick button{font-family:inherit;font-size:15px;font-weight:700;background:#fff;color:#000;border:1px solid #fdd1ad;border-radius:10px;padding:.65rem 1rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
       .bbq-pick button svg{width:74px;height:65px}
-      .bbq-pick button[aria-pressed=true],.bbq-pick button:hover{border-color:#fe5b26;box-shadow:0 3px 0 #fe5b26}
+      .bbq-pick button[aria-pressed=true],.bbq-pick button:hover{border-color:#fe5b26;}
       .bbq-pick.bbq-burners{grid-template-columns:repeat(6,56px)}
       .bbq-pick.bbq-burners.four{grid-template-columns:repeat(4,56px)}
       .bbq-burners button{padding:.7rem 0}
@@ -400,7 +406,9 @@ CSS = '''    <style>
       .bbq-opt h4{margin:0;font-size:17px}
       .bbq-opt .bbq-note{flex:1}
       .bbq-book.bbq-book-alt{background:#fff;color:#000;border:1px solid #000}
-      .bbq-book{display:inline-block;background:#fe5b26;color:#fff;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
+      .bbq-book:hover,.not-sure .wa:hover{background:rgba(254,91,38,.78)}
+      .bbq-book.bbq-book-alt:hover{background:#feebdb}
+      .bbq-book{display:inline-block;transition:background .15s;background:#fe5b26;color:#fff;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
       .bbq-again{display:block;margin:12px auto 0;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:15px;padding:.75rem 1.1rem;cursor:pointer}
       .bbq-result{position:relative}
       .bbq-back{display:block;margin:0 0 8px;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:16px;padding:.6rem 1rem;cursor:pointer}
@@ -416,7 +424,7 @@ CSS = '''    <style>
         .bbq-pick.bbq-burners.four{grid-template-columns:repeat(4,64px)}
       }
       .book-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
-      .book-help div{background:#feebdb;border-radius:10px;padding:20px}
+      .book-help div{background:#fff;border:1px solid #fdd1ad;border-radius:10px;padding:20px}
       .book-help h2{font-size:19px;margin:0 0 8px}
       .book-help p{margin:0;line-height:1.55;color:#333}
       .book-help a{color:#fe5b26;font-weight:700}
@@ -701,17 +709,17 @@ pic_kamado, pic_pellet, pic_smoker = BBQ_DRAW['kamado'], BBQ_DRAW['pellet'], BBQ
 MAIN = f'''        <main class="book-main">
             <h1>Book your oven clean online</h1>
             <p class="book-intro">Pick the picture that looks like your oven, then choose a day. It takes a couple of minutes, and we'll give you a ring when we're on the way. <span class="jan-note">Booking for January? Use code <strong>JAN10</strong> for £10 off.</span></p>
+            <div class="what-tabs" role="tablist" aria-label="What needs cleaning?">
+                <button type="button" role="tab" aria-selected="true" data-tab="step1">An oven</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="bbq">A BBQ</button>
+            </div>
+
             <ul class="book-points">
                 <li>Fixed prices, however dirty</li>
                 <li>No deposit</li>
                 <li>Cash or card on the day</li>
                 <li>Over 190 five-star reviews</li>
             </ul>
-
-            <div class="what-tabs" role="tablist" aria-label="What needs cleaning?">
-                <button type="button" role="tab" aria-selected="true" data-tab="step1">An oven</button>
-                <button type="button" role="tab" aria-selected="false" data-tab="bbq">A barbecue</button>
-            </div>
 
             <section id="step1" aria-labelledby="step1-title">
                 <span class="step-label">STEP 1 OF 2</span>

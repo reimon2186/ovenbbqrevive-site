@@ -441,3 +441,51 @@
 
 /* Book Online link in the main menu */
 #cs-navigation .cs-li-link.cs-book { color: #fe5b26; font-weight: 700; }
+
+/* ===== Header tidy-up (Dec 2026) =====
+   One set of sizes for the logo, menu links and phone number at every width,
+   so nothing overlaps or gets pushed into a corner. These come last on purpose. */
+#cs-navigation .cs-button-solid {
+  padding: 0 !important;
+  min-width: 0;
+  height: auto !important;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  font-size: clamp(1.15rem, 1.1rem + 1vw, 2.1rem) !important;
+  flex: none;
+}
+#cs-navigation .cs-button-solid .under-number {
+  height: auto !important;
+  white-space: nowrap;
+  padding-left: 0 !important;
+  margin: 0.15em 0 0 !important;
+  letter-spacing: 0;
+  font-weight: 800;
+  font-size: clamp(0.72rem, 0.68rem + 0.45vw, 1.15rem) !important;
+}
+
+/* Book Online: same size and weight as the other links, orange, lighter orange on hover */
+#cs-navigation .cs-li-link.cs-book { color: #fe5b26; font-weight: inherit; }
+#cs-navigation .cs-li-link.cs-book:hover { color: rgba(254, 91, 38, 0.65); }
+
+@media only screen and (min-width: 64rem) {
+  #cs-navigation .cs-container { gap: clamp(1rem, 2vw, 2.5rem); padding: 0 clamp(0.5rem, 1.5vw, 2rem); box-sizing: border-box; }
+  #cs-navigation .cs-logo { width: clamp(8.5rem, 13vw, 13rem); flex: none; }
+  #cs-navigation .cs-ul { gap: clamp(0.9rem, 1.6vw, 3rem); justify-content: center; }
+  #cs-navigation .cs-li-link { font-size: clamp(0.85rem, 0.55rem + 0.5vw, 1.1rem); white-space: nowrap; }
+  #cs-navigation .cs-button-solid { font-size: clamp(1.25rem, 0.4rem + 1.35vw, 2.1rem) !important; }
+  #cs-navigation .cs-button-solid .under-number { font-size: clamp(0.8rem, 0.45rem + 0.55vw, 1.15rem) !important; }
+}
+
+@media only screen and (max-width: 63.9375rem) {
+  #cs-navigation { padding: 0.6rem clamp(0.75rem, 3vw, 1.5rem); }
+  #cs-navigation .cs-container { gap: clamp(0.5rem, 3vw, 1.5rem); justify-content: flex-start; }
+  /* logo left, number pushed right next to the menu button */
+  #cs-navigation .cs-logo { width: auto; height: clamp(4.25rem, 3rem + 6vw, 6.5rem); flex: none; margin-right: auto; }
+  #cs-navigation .cs-logo img { width: auto; height: 100%; }
+  #cs-navigation .cs-button-solid { order: 2; font-size: clamp(1.05rem, 0.7rem + 2.2vw, 1.7rem) !important; }
+  #cs-navigation .cs-button-solid .under-number { font-size: clamp(0.68rem, 0.5rem + 1vw, 1rem) !important; }
+  #cs-navigation .cs-nav { order: 3; }
+}
