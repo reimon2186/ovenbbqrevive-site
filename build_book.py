@@ -310,16 +310,17 @@ BBQ_JSON = json.dumps({
 CSS = '''    <style>
       .book-main{max-width:1080px;margin:0 auto;padding:0 16px;font-family:Montserrat,Arial,sans-serif;color:#000;background:#feebdb;box-shadow:0 0 0 100vmax #feebdb;clip-path:inset(0 -100vmax)}
       main.book-main h1{text-align:center;color:#fe5b26;font-size:clamp(24px,1.2rem + 2.2vw,42px)!important;line-height:1.15;margin:0 0 14px}
-      .book-intro .code{color:#fe5b26}
-      .wa-icon{width:24px;height:24px;flex:none;background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
+      .book-intro .code{color:#fe5b26;font-weight:800}
+      .wa-icon{width:24px;height:24px;flex:none}
+      .bbq-book .wa-icon{background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
       .bbq-book{align-items:center;gap:10px}
-      .open-inner{max-width:760px;margin:0 auto}
+      .open-inner{max-width:760px;margin:0 auto;padding:0 clamp(16px,6vw,56px)}
       #bbq .not-sure.band-open{text-align:center}
       #bbq .not-sure .wa{width:fit-content;max-width:100%;box-sizing:border-box;margin:14px auto 0;text-align:left}
       #bbq .not-sure.band-open .bbq-pick{max-width:none}
       .band{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding:clamp(32px,5vw,60px) 0}
       .band-hero{--band:#fff;padding-top:clamp(40px,6vw,76px);margin-bottom:clamp(28px,4vw,44px)}
-      .band-help{--band:#fdd1ad;margin-top:0}
+      .band-help{--band:#feebdb;margin-top:0}
       .band-open{--band:#fffaf6;margin-top:clamp(36px,5vw,64px)}
       main.book-main .book-intro{text-align:center;font-size:clamp(15px,0.8rem + 0.45vw,18px)!important;line-height:1.6;color:#000;max-width:720px;margin:0 auto 24px;padding:0 clamp(8px,4vw,28px)}
       .book-points{display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;gap:10px 28px;list-style:none;padding:0;margin:0 auto;font-weight:600;font-size:clamp(14px,0.75rem + 0.3vw,16px)}
@@ -350,7 +351,7 @@ CSS = '''    <style>
       .not-sure h3{margin:0 0 10px;font-size:19px}
       .not-sure ul{margin:0;padding-left:20px;line-height:1.6}
       .not-sure li{margin-bottom:6px}
-      .not-sure .wa{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:#fe5b26;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:.8rem 1.2rem;line-height:1.2}
+      .not-sure .wa{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:#fff;color:#000;border:1px solid #000;font-weight:700;text-decoration:none;border-radius:10px;padding:.8rem 1.2rem;line-height:1.2}
       #step2[hidden]{display:none}
       #step2{scroll-margin-top:170px}
       .chosen{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #fe5b26;border-radius:10px;padding:10px 14px;margin:0 0 16px}
@@ -418,7 +419,8 @@ CSS = '''    <style>
       .bbq-opt h4{margin:0;font-size:17px}
       .bbq-opt .bbq-note{flex:1}
       .bbq-book.bbq-book-alt{background:#fff;color:#000;border:1px solid #000}
-      .bbq-book:hover,.not-sure .wa:hover{background:rgba(254,91,38,.78)}
+      .bbq-book:hover{background:rgba(254,91,38,.78)}
+      .not-sure .wa:hover{background:#feebdb}
       .bbq-book.bbq-book-alt:hover{background:#feebdb}
       .bbq-book{display:inline-flex;justify-content:center;transition:background .15s;background:#fe5b26;color:#fff;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
       .bbq-again{display:block;margin:12px auto 0;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:15px;padding:.75rem 1.1rem;cursor:pointer}
@@ -435,10 +437,18 @@ CSS = '''    <style>
         .bbq-pick.bbq-burners{grid-template-columns:repeat(3,64px)}
         .bbq-pick.bbq-burners.four{grid-template-columns:repeat(4,64px)}
       }
-      .book-help{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(24px,4vw,48px)}
-      .book-help>div{width:300px;max-width:100%;box-sizing:border-box;text-align:center;padding:0 6px}
-      .book-help h2{font-size:19px;margin:0 0 8px}
-      .book-help p{margin:0;line-height:1.55;color:#000}
+      .book-help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+      .book-help>div{border-left:2px solid #fdd1ad}
+      .book-help>div:first-child{border-left:0}
+      @media (max-width:720px){
+        .book-help{grid-template-columns:minmax(0,420px);justify-content:center}
+        .book-help>div{border-left:0;border-top:2px solid #fdd1ad;padding:22px 6px!important}
+        .book-help>div:first-child{border-top:0;padding-top:0!important}
+        .book-help>div:last-child{padding-bottom:0!important}
+      }
+      .book-help>div{box-sizing:border-box;text-align:center;padding:0 clamp(12px,2.5vw,32px)}
+      .book-help h2{font-size:clamp(16px,0.8rem + 0.6vw,20px)!important;margin:0 0 8px}
+      .book-help p{margin:0;line-height:1.55;color:#000;font-size:clamp(14px,0.75rem + 0.3vw,16px)}
       .book-help a{color:#fe5b26;font-weight:700}
     </style>'''
 

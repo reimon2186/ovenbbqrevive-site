@@ -467,7 +467,7 @@
 }
 
 /* Book Online: same size and weight as the other links, orange, lighter orange on hover */
-#cs-navigation .cs-li-link.cs-book { color: #fe5b26; font-weight: 900; }
+#cs-navigation .cs-li-link.cs-book { color: #fe5b26; font-weight: 400; }
 #cs-navigation .cs-li-link.cs-book:hover { color: rgba(254, 91, 38, 0.65); }
 
 @media only screen and (min-width: 64rem) {
