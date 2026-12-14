@@ -418,14 +418,15 @@ CSS = '''    <style>
       .bbq-opt-main{border-color:#fe5b26}
       .bbq-opt h4{margin:0;font-size:17px}
       .bbq-opt .bbq-note{flex:1}
-      .bbq-book.bbq-book-alt{background:#fff;color:#000;border:1px solid #000}
+      .bbq-book.bbq-book-alt{background:#fff;color:#000;border:1px solid #fdd1ad}
       .bbq-book:hover{background:rgba(254,91,38,.78)}
       .not-sure .wa:hover{background:#fff}
-      .bbq-book.bbq-book-alt:hover{background:#feebdb}
-      .bbq-book{display:inline-flex;justify-content:center;transition:background .15s;background:#fe5b26;color:#fff;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
-      .bbq-again{display:block;margin:12px auto 0;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:15px;padding:.75rem 1.1rem;cursor:pointer}
+      .bbq-book.bbq-book-alt:hover{background:#fff;border-color:#fe5b26}
+      .bbq-again:hover,.bbq-back:hover{border-color:#fe5b26}
+      .bbq-book{display:inline-flex;justify-content:center;transition:background .15s,border-color .15s;background:#fe5b26;color:#fff;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
+      .bbq-again{display:block;margin:12px auto 0;background:#fff;border:1px solid #fdd1ad;transition:border-color .15s;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:15px;padding:.75rem 1.1rem;cursor:pointer}
       .bbq-result{position:relative}
-      .bbq-back{display:block;margin:0 0 8px;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:16px;padding:.6rem 1rem;cursor:pointer}
+      .bbq-back{display:block;margin:0 0 8px;background:#fff;border:1px solid #fdd1ad;transition:border-color .15s;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:16px;padding:.6rem 1rem;cursor:pointer}
       .hidden{display:none!important}
       @media (max-width:767px){
         .what-tabs button{font-size:16px;padding:.8rem 1.1rem}
