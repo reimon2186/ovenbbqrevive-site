@@ -315,7 +315,7 @@ CSS = '''    <style>
       .book-points li:before{content:"\\2713";color:#fe5b26;font-weight:800;margin-right:6px}
       #step1{text-align:center;max-width:1014px;margin:0 auto}
       #step1 .not-sure{text-align:left}
-      .step-label{display:inline-block;background:#fe5b26;color:#000;font-weight:700;font-size:13px;letter-spacing:.5px;border-radius:20px;padding:4px 12px;margin-bottom:8px}
+      .step-label{display:inline-block;background:#fe5b26;color:#fff;font-weight:700;font-size:13px;letter-spacing:.5px;border-radius:20px;padding:4px 12px;margin-bottom:8px}
       .book-main h2{font-size:clamp(21px,3vw,28px);margin:0 0 6px}
       .step-sub{margin:0 0 18px;color:#333;line-height:1.5}
       .oven-group{text-align:center;margin:0 0 14px;font-size:17px;color:#000;font-weight:700}
@@ -327,12 +327,12 @@ CSS = '''    <style>
       .oven-name{font-weight:700;font-size:17px;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
       .oven-price{font-weight:800;font-size:22px;color:#fe5b26;margin:4px 0 6px}
       .oven-hint{font-size:14px;line-height:1.45;color:#333;flex:1}
-      .oven-pick{margin-top:14px;display:inline-block;background:#fe5b26;color:#000;font-weight:700;border-radius:10px;padding:.7rem 1.2rem;font-size:15px;line-height:1}
+      .oven-pick{margin-top:14px;display:inline-block;background:#fe5b26;color:#fff;font-weight:700;border-radius:10px;padding:.7rem 1.2rem;font-size:15px;line-height:1}
       .not-sure{background:#feebdb;border-radius:10px;padding:20px 22px;margin:4px 0 30px}
       .not-sure h3{margin:0 0 10px;font-size:19px}
       .not-sure ul{margin:0;padding-left:20px;line-height:1.6}
       .not-sure li{margin-bottom:6px}
-      .not-sure .wa{display:inline-block;margin-top:12px;background:#fe5b26;color:#000;font-weight:700;text-decoration:none;border-radius:10px;padding:.8rem 1.2rem;line-height:1.2}
+      .not-sure .wa{display:inline-block;margin-top:12px;background:#fe5b26;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:.8rem 1.2rem;line-height:1.2}
       #step2[hidden]{display:none}
       #step2{scroll-margin-top:170px}
       .chosen{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #fe5b26;border-radius:10px;padding:10px 14px;margin:0 0 16px}
@@ -366,7 +366,7 @@ CSS = '''    <style>
       }
       .what-tabs{display:flex;justify-content:center;gap:12px;margin:0 0 28px}
       .what-tabs button{font-family:inherit;font-size:17px;font-weight:700;background:#fff;color:#000;border:1px solid #fe5b26;border-radius:10px;padding:.85rem 1.6rem;cursor:pointer}
-      .what-tabs button[aria-selected=true]{background:#fe5b26}
+      .what-tabs button[aria-selected=true]{background:#fe5b26;color:#fff}
       #bbq{text-align:center;max-width:760px;margin:0 auto}
       #bbq[hidden],#step1[hidden]{display:none}
       .finder{background:#fff;border:1px solid #fdd1ad;border-radius:10px;padding:20px;text-align:left;margin:0 0 22px}
@@ -399,8 +399,8 @@ CSS = '''    <style>
       .bbq-opt-main{border-color:#fe5b26}
       .bbq-opt h4{margin:0;font-size:17px}
       .bbq-opt .bbq-note{flex:1}
-      .bbq-book.bbq-book-alt{background:#fff;border:1px solid #000}
-      .bbq-book{display:inline-block;background:#fe5b26;color:#000;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
+      .bbq-book.bbq-book-alt{background:#fff;color:#000;border:1px solid #000}
+      .bbq-book{display:inline-block;background:#fe5b26;color:#fff;font-weight:700;border:0;border-radius:10px;padding:.85rem 1.4rem;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer}
       .bbq-again{display:block;margin:12px auto 0;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:15px;padding:.75rem 1.1rem;cursor:pointer}
       .bbq-result{position:relative}
       .bbq-back{display:block;margin:0 0 8px;background:#fff;border:1px solid #000;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:16px;padding:.6rem 1rem;cursor:pointer}
