@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 
+# AI training crawlers (they don't affect Google, Bing or AI search answers)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: Diffbot
+Disallow: /
+
 Sitemap: https://ovenbbqrevive.co.uk/sitemap.xml
