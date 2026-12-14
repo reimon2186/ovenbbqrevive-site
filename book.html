@@ -130,6 +130,22 @@
       .bbq-result{position:relative}
       .bbq-back{display:block;margin:0 0 8px;background:#fff;border:1px solid #fdd1ad;transition:border-color .15s;border-radius:10px;color:#000;font-weight:700;font-family:inherit;font-size:16px;padding:.6rem 1rem;cursor:pointer}
       .hidden{display:none!important}
+      .bbq-season{background:#feebdb;border-radius:10px;padding:14px 16px;margin:12px 0 4px;text-align:left;font-size:15px;line-height:1.5}
+      .bbq-season p{margin:0}
+      .bbq-season p+p{margin-top:6px}
+      .bbq-req{border:1px solid #fe5b26;border-radius:10px;padding:18px 16px;margin:14px 0 4px;text-align:left}
+      .bbq-req h4{margin:0 0 4px;font-size:17px}
+      .bbq-req .req-for{margin:0 0 12px;font-size:14px;color:#333}
+      .bbq-req form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .bbq-req label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+      .bbq-req label.full{grid-column:1/-1}
+      .bbq-req input,.bbq-req textarea{font:inherit;font-weight:400;font-size:16px;border:1px solid #fdd1ad;border-radius:8px;padding:.65rem .75rem;background:#fff;color:#000;width:100%;box-sizing:border-box}
+      .bbq-req input:focus,.bbq-req textarea:focus{outline:none;border-color:#fe5b26}
+      .bbq-req textarea{min-height:84px;resize:vertical}
+      .bbq-req .bbq-book{grid-column:1/-1;justify-self:center}
+      .bbq-req .req-msg{grid-column:1/-1;margin:0;font-size:14px}
+      .bbq-req .req-done{margin:0;font-size:15px;line-height:1.5}
+      @media (max-width:600px){.bbq-req form{grid-template-columns:1fr}}
       @media (max-width:767px){
         .what-tabs button{font-size:16px;padding:.8rem 1.1rem}
         .finder{padding:16px}
@@ -364,6 +380,10 @@
                     <span class="oven-pic" id="bbq-pic"></span>
                     <h3 id="bbq-name"></h3>
                     <p class="bbq-meta" id="bbq-meta"></p>
+                    <div class="bbq-season hidden" id="bbq-season">
+                        <p><strong>Barbecue cleans start again on 15 March.</strong> Want yours done before then? Send us a request and we'll do our best to fit you in.</p>
+                        <p>Winter appointments depend on the weather, so we'll confirm the day with you nearer the time.</p>
+                    </div>
                     <div class="bbq-options">
                         <div class="bbq-opt bbq-opt-main">
                             <h4>Full deep clean</h4>
@@ -377,6 +397,22 @@
                             <p class="bbq-note">Not a full deep clean, just ready to cook on. We clean the grates to perfection, scrape off the thickest build-up, vacuum it all out with our industrial vacuum and empty the trays.</p>
                             <a class="bbq-book bbq-book-alt" id="bbq-quick" href="#">Book the quick clean</a>
                         </div>
+                    </div>
+                    <div class="bbq-req hidden" id="bbq-req">
+                        <h4>Request a barbecue clean</h4>
+                        <p class="req-for" id="bbq-req-for"></p>
+                        <form id="bbq-req-form" action="https://formspree.io/f/xojplpav" method="POST">
+                            <input type="hidden" name="_subject" value="Barbecue clean request (before 15 March)">
+                            <input type="hidden" name="clean" id="bbq-req-clean">
+                            <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+                            <label>Phone number<input type="tel" name="phonenumber" autocomplete="tel" required></label>
+                            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                            <label>Postcode<input type="text" name="postcode" autocomplete="postal-code" required></label>
+                            <label class="full">Anything we should know? (optional)<textarea name="message" placeholder="e.g. best days for you, or if it's for an event"></textarea></label>
+                            <p class="req-msg hidden" id="bbq-req-err">Sorry, that didn't send. Please try again, or call us on 07592 463745.</p>
+                            <button type="submit" class="bbq-book">Send my request</button>
+                        </form>
+                        <p class="req-done hidden" id="bbq-req-done"><strong>Thanks, we've got your request.</strong> We'll be in touch to find a day that works, weather permitting.</p>
                     </div>
                     <button type="button" class="bbq-again" id="bbq-again">Not your barbecue? Go back and choose again</button>
                 </div>
@@ -595,6 +631,30 @@
 
           function priceOf(m) { return m.price || D.bands[m.band].price; }
 
+          // barbecue cleans can be booked online from 15 March; before that, customers send a request
+          var BBQ_OPEN = new Date(2027, 2, 15);
+          function bbqClosed() { return new Date() < BBQ_OPEN; }
+          var reqBox = document.getElementById('bbq-req');
+          function request(cleanName, price, btn) {
+            document.getElementById('bbq-req-for').textContent = cleanName + ' \u00b7 ' + price;
+            document.getElementById('bbq-req-clean').value = cleanName + ' (' + price + ')';
+            document.getElementById('bbq-req-form').classList.remove('hidden');
+            document.getElementById('bbq-req-done').classList.add('hidden');
+            document.getElementById('bbq-req-err').classList.add('hidden');
+            reqBox.classList.remove('hidden');
+            reqBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            var first = reqBox.querySelector('input[name=name]'); if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 400);
+          }
+          document.getElementById('bbq-req-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var f = e.target, btn = f.querySelector('button[type=submit]');
+            btn.disabled = true; btn.textContent = 'Sending...';
+            fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+              .then(function (r) { if (!r.ok) throw new Error(); f.classList.add('hidden'); document.getElementById('bbq-req-done').classList.remove('hidden'); f.reset(); })
+              .catch(function () { document.getElementById('bbq-req-err').classList.remove('hidden'); })
+              .then(function () { btn.disabled = false; btn.textContent = 'Send my request'; });
+          });
+
           function show(m, estimateOnly) {
             var band = D.bands[m.band];
             document.getElementById('bbq-pic').innerHTML = picFor(m.type, m.burners);
@@ -606,7 +666,14 @@
             document.getElementById('bbq-note').textContent = note;
             var bookBtn = document.getElementById('bbq-book');
             var name = m.model ? label(m) : (m.brand ? m.brand + ' ' : '') + TYPE_NAME[m.type] + (m.burners ? ' (' + m.burners + ' burners)' : '');
-            if (band.service) {
+            var closed = bbqClosed();
+            document.getElementById('bbq-season').classList.toggle('hidden', !closed);
+            reqBox.classList.add('hidden');
+            if (closed) {
+              bookBtn.href = '#';
+              bookBtn.textContent = 'Request the full clean';
+              bookBtn.onclick = function (e) { e.preventDefault(); request('Full deep clean: ' + name, '£' + priceOf(m), bookBtn); };
+            } else if (band.service) {
               bookBtn.href = '#';
               bookBtn.textContent = 'Book the full clean';
               bookBtn.onclick = function (e) {
@@ -621,8 +688,13 @@
             // the £60 Back-to-Cooking Clean, offered for every barbecue
             var quick = D.bands.quick, quickBtn = document.getElementById('bbq-quick');
             document.getElementById('bbq-quick-price').textContent = '£' + quick.price;
-            if (quick.service) {
+            if (closed) {
               quickBtn.href = '#';
+              quickBtn.textContent = 'Request the quick clean';
+              quickBtn.onclick = function (e) { e.preventDefault(); request('Back-to-Cooking Clean: ' + name, '£' + quick.price, quickBtn); };
+            } else if (quick.service) {
+              quickBtn.href = '#';
+              quickBtn.textContent = 'Book the quick clean';
               quickBtn.onclick = function (e) {
                 e.preventDefault();
                 open({ service: quick.service, name: 'Back-to-Cooking Clean: ' + name, price: '£' + quick.price, key: 'bbq', pic: picFor(m.type, m.burners), focusEl: quickBtn });
