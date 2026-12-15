@@ -60,7 +60,7 @@
       '<p>Use this code when you book online. It works on any oven, range cooker or barbecue clean.</p>' +
       '<div class="jan-code" title="Tap to copy">' + CODE + '</div>' +
       '<span class="jan-copy" aria-live="polite"></span>' +
-      '<a class="jan-book" href="' + BOOK_URL + '">Book online now</a>' +
+      '<a class="jan-book" href="' + BOOK_URL + '">Book online</a>' +
       '<a class="jan-call" href="tel:+447592463745">or call 07592 463745</a>' +
       '<p class="jan-small">Fixed prices, no deposit. One code per household.</p>';
   }
