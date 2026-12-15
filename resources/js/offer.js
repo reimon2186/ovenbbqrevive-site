@@ -25,14 +25,10 @@
     } catch (e) { return null; }
   }
 
-  // Booking page note: only people who signed up see the code there.
+  // Booking page: never show the code there.
   function bookNote() {
     document.querySelectorAll('.jan-note').forEach(function (el) {
-      if (store('rvEmail')) {
-        el.innerHTML = 'Your code <span class="code">' + CODE + '</span> takes £10 off. Enter it when you pick your date.';
-      } else {
-        el.remove();
-      }
+      el.remove();
     });
   }
 
