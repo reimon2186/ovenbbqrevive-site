@@ -3,9 +3,17 @@
 // 24 hours, MailerLite sends one reminder. /booked moves bookers to "Booked online",
 // which takes them out of the reminder.
 (function () {
-  var CODE = 'REVIVE10';
+  var CODE = 'JAN10';
+  var OFFER_END = new Date('2027-01-16T00:00:00Z'); // switches itself off after 15 January (UK)
   var BOOK_URL = '/book';
   var SIGNUP_URL = 'https://assets.mailerlite.com/jsonp/2868882/forms/206865238723658781/subscribe';
+
+  if (new Date() >= OFFER_END) {
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.jan-note').forEach(function (el) { el.remove(); });
+    });
+    return;
+  }
 
   var onBookPage = /^\/book(\.html)?\/?$/.test(location.pathname);
   var onBookedPage = /^\/booked(\.html)?\/?$/.test(location.pathname);
@@ -66,7 +74,7 @@
       '<span class="jan-copy" aria-live="polite">Tap the code to copy it</span>' +
       '<a class="jan-book" href="' + BOOK_URL + '">Book online</a>' +
       '<a class="jan-call" href="tel:+447592463745">or call 07592 463745</a>' +
-      '<p class="jan-small">Works on any oven, range cooker or barbecue clean. One per customer.</p>';
+      '<p class="jan-small">Ends 15 January. Works on any oven or range cooker clean. One per customer.</p>';
   }
 
   function sendSignup(email) {
