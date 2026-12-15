@@ -1,61 +1,119 @@
-// January offer: one-off pop-up. Switches itself off at OFFER_END.
+// £10 off pop-up: asks for an email, then shows the code and a booking link straight away.
+// The email goes to MailerLite (group "Pop-up signups"). If they haven't booked within
+// 24 hours, MailerLite sends one reminder. /booked moves bookers to "Booked online",
+// which takes them out of the reminder.
 (function () {
-  var OFFER_END = new Date('2027-01-01T00:00:00Z'); // midnight UK time, 31 Dec -> 1 Jan
-  var CODE = 'JAN10';
+  var CODE = 'REVIVE10';
   var BOOK_URL = '/book';
-  if (new Date() >= OFFER_END) {
-    document.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('.jan-note').forEach(function (el) { el.remove(); });
-    });
-    return;
-  }
+  var SIGNUP_URL = 'https://assets.mailerlite.com/jsonp/2868882/forms/206865238723658781/subscribe';
 
   var onBookPage = /^\/book\/?$/.test(location.pathname);
+  var onBookedPage = /^\/booked\/?$/.test(location.pathname);
 
-  function store(kind, key, val) {
+  function store(key, val) {
     try {
-      var s = kind === 'local' ? window.localStorage : window.sessionStorage;
-      if (val === undefined) return s.getItem(key);
-      s.setItem(key, val);
+      if (val === undefined) return window.localStorage.getItem(key);
+      window.localStorage.setItem(key, val);
     } catch (e) { return null; }
+  }
+
+  // Booking page note: only people who signed up see the code there.
+  function bookNote() {
+    document.querySelectorAll('.jan-note').forEach(function (el) {
+      if (store('rvEmail')) {
+        el.innerHTML = 'Your code <span class="code">' + CODE + '</span> takes £10 off. Enter it when you pick your date.';
+      } else {
+        el.remove();
+      }
+    });
   }
 
   var css = '' +
     '.jan-pop-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s}' +
     '.jan-pop-bg.show{opacity:1}' +
     '.jan-pop{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:30px 26px 24px;text-align:center;font-family:Montserrat,Arial,sans-serif;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3);border-top:8px solid #fe5b26}' +
-    '.jan-pop h2{margin:0 0 10px;font-size:24px;line-height:1.25;color:#222}' +
-    '.jan-pop p{margin:0 0 14px;font-size:16px;line-height:1.5;color:#444}' +
-    '.jan-pop .jan-code{display:inline-block;border:2px dashed #fe5b26;background:#feebdb;color:#222;font-size:22px;font-weight:800;letter-spacing:3px;padding:8px 18px;border-radius:8px;margin:2px 0 16px}' +
-    '.jan-pop .jan-book{display:block;background:#fe5b26;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px;border-radius:8px;margin-bottom:10px}' +
+    '.jan-pop h2{margin:0 0 10px;font-size:24px;line-height:1.25;color:#000}' +
+    '.jan-pop p{margin:0 0 14px;font-size:16px;line-height:1.5;color:#000}' +
+    '.jan-pop form{margin:0}' +
+    '.jan-pop input[type=email]{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 14px;border:2px solid #fdd1ad;border-radius:8px;margin:0 0 10px;background:#fffaf6;color:#000}' +
+    '.jan-pop input[type=email]:focus{outline:none;border-color:#fe5b26}' +
+    '.jan-pop .jan-book,.jan-pop button.jan-go{display:block;width:100%;box-sizing:border-box;border:0;cursor:pointer;font-family:inherit;background:#fe5b26;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px;border-radius:8px;margin-bottom:10px}' +
+    '.jan-pop button.jan-go[disabled]{opacity:.7;cursor:default}' +
+    '.jan-pop .jan-code{display:inline-block;border:2px dashed #fe5b26;background:#feebdb;color:#000;font-size:22px;font-weight:800;letter-spacing:3px;padding:8px 18px;border-radius:8px;margin:2px 0 6px;cursor:pointer}' +
+    '.jan-pop .jan-copy{display:block;font-size:13px;color:#fe5b26;margin:0 0 16px;min-height:18px}' +
     '.jan-pop .jan-call{display:block;color:#fe5b26;font-weight:700;text-decoration:none;font-size:16px;padding:6px}' +
-    '.jan-pop .jan-small{font-size:12px;color:#888;margin:12px 0 0}' +
-    '.jan-pop .jan-x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:26px;color:#999;cursor:pointer;padding:4px 8px}' +
+    '.jan-pop .jan-small{font-size:12px;color:#555;margin:12px 0 0}' +
+    '.jan-pop .jan-small a{color:#555}' +
+    '.jan-pop .jan-err{font-size:14px;color:#fe5b26;margin:0 0 10px;display:none}' +
+    '.jan-pop .jan-x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:26px;color:#555;cursor:pointer;padding:4px 8px}' +
     '';
-  var style = document.createElement('style');
-  style.textContent = css;
-  document.head.appendChild(style);
+
+  function addCss() {
+    var style = document.createElement('style');
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+
+  function codeView() {
+    return '' +
+      '<h2 id="jan-pop-title">Here\'s your £10 off</h2>' +
+      '<p>Use this code when you book online. It works on any oven, range cooker or barbecue clean.</p>' +
+      '<div class="jan-code" title="Tap to copy">' + CODE + '</div>' +
+      '<span class="jan-copy" aria-live="polite"></span>' +
+      '<a class="jan-book" href="' + BOOK_URL + '">Book online now</a>' +
+      '<a class="jan-call" href="tel:+447592463745">or call 07592 463745</a>' +
+      '<p class="jan-small">Fixed prices, no deposit. One code per household.</p>';
+  }
+
+  function sendSignup(email) {
+    var body = new URLSearchParams();
+    body.append('fields[email]', email);
+    body.append('ml-submit', '1');
+    body.append('anticsrf', 'true');
+    // no-cors: we don't need the reply, the code is shown either way
+    try {
+      return fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
+    } catch (e) { return Promise.resolve(); }
+  }
+
+  function wireCode(box) {
+    var code = box.querySelector('.jan-code');
+    var msg = box.querySelector('.jan-copy');
+    if (!code) return;
+    code.addEventListener('click', function () {
+      try {
+        navigator.clipboard.writeText(CODE).then(function () { msg.textContent = 'Copied'; });
+      } catch (e) { /* older browsers: they can still read it */ }
+    });
+  }
 
   var popShown = false;
   function showPopup() {
-    if (popShown || onBookPage) return;
-    var last = Number(store('local', 'janPopSeen') || 0);
+    if (popShown || onBookPage || onBookedPage) return;
+    if (store('rvEmail')) return; // already signed up
+    var last = Number(store('janPopSeen') || 0);
     if (Date.now() - last < 3 * 86400000) return; // at most once every 3 days
     popShown = true;
-    store('local', 'janPopSeen', String(Date.now()));
+    store('janPopSeen', String(Date.now()));
 
     var bg = document.createElement('div');
     bg.className = 'jan-pop-bg';
     bg.innerHTML =
       '<div class="jan-pop" role="dialog" aria-modal="true" aria-labelledby="jan-pop-title">' +
       '<button type="button" class="jan-x" aria-label="Close">&times;</button>' +
-      '<h2 id="jan-pop-title">Start the new year with a spotless oven</h2>' +
-      '<p>We\'re taking January bookings now. Use this code when you book online for <strong>£10 off</strong> any oven clean.</p>' +
-      '<div class="jan-code">' + CODE + '</div>' +
-      '<a class="jan-book" href="' + BOOK_URL + '">Book online in 2 minutes</a>' +
+      '<div class="jan-body">' +
+      '<h2 id="jan-pop-title">Get £10 off your oven clean</h2>' +
+      '<p>Pop your email in and we\'ll show you your code straight away.</p>' +
+      '<form novalidate>' +
+      '<input type="email" name="email" placeholder="Your email address" autocomplete="email" required aria-label="Email address">' +
+      '<p class="jan-err">Please check your email address.</p>' +
+      '<button type="submit" class="jan-go">Show my code</button>' +
+      '</form>' +
       '<a class="jan-call" href="tel:+447592463745">or call 07592 463745</a>' +
-      '<p class="jan-small">Book by 31 December. Fixed prices, no deposit.</p>' +
+      '<p class="jan-small">We\'ll only email you about this offer, and you can unsubscribe any time. <a href="/privacypolicy">Privacy policy</a></p>' +
+      '</div>' +
       '</div>';
+
     function close() {
       bg.classList.remove('show');
       setTimeout(function () { bg.remove(); }, 250);
@@ -65,12 +123,35 @@
     bg.addEventListener('click', function (e) { if (e.target === bg) close(); });
     bg.querySelector('.jan-x').addEventListener('click', close);
     document.addEventListener('keydown', onKey);
+
+    var form = bg.querySelector('form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = form.querySelector('input');
+      var email = (input.value || '').trim();
+      var err = form.querySelector('.jan-err');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        err.style.display = 'block';
+        input.focus();
+        return;
+      }
+      err.style.display = 'none';
+      form.querySelector('button').disabled = true;
+      store('rvEmail', email);
+      sendSignup(email);
+      var body = bg.querySelector('.jan-body');
+      body.innerHTML = codeView();
+      wireCode(body);
+    });
+
     document.body.appendChild(bg);
     requestAnimationFrame(function () { bg.classList.add('show'); });
   }
 
   function init() {
-    if (onBookPage) return;
+    if (onBookPage) { bookNote(); return; }
+    if (onBookedPage) return;
+    addCss();
     // show after 12 seconds, or when a desktop visitor moves to leave the page
     setTimeout(showPopup, 12000);
     document.addEventListener('mouseout', function (e) {

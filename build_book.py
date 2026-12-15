@@ -786,7 +786,7 @@ pic_kamado, pic_pellet, pic_smoker = BBQ_DRAW['kamado'], BBQ_DRAW['pellet'], BBQ
 MAIN = f'''        <main class="book-main">
           <div class="band band-hero">
             <h1>Book your oven clean online</h1>
-            <p class="book-intro">Pick the picture that looks like your oven, then choose a day. It takes a couple of minutes, and we'll give you a ring when we're on the way. <span class="jan-note">Booking for January? Use code <span class="code">JAN10</span> for £10 off.</span></p>
+            <p class="book-intro">Pick the picture that looks like your oven, then choose a day. It takes a couple of minutes, and we'll give you a ring when we're on the way. <span class="jan-note"></span></p>
             <div class="what-tabs" role="tablist" aria-label="What needs cleaning?">
                 <button type="button" role="tab" aria-selected="true" data-tab="step1">An Oven</button>
                 <button type="button" role="tab" aria-selected="false" data-tab="bbq">A BBQ</button>

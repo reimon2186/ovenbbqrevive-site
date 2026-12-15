@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>You're booked in | Oven &amp; BBQ Revive</title>
+    <link rel="icon" type="image/x-icon" href="/resources/images/favicon.jpg">
+    <script>
+        // Trafft sends people here after booking. If that happened inside the booking
+        // frame, move the whole page here so the thank-you fills the screen.
+        try { if (window.top !== window.self) { window.top.location.href = '/booked'; } } catch (e) {}
+    </script>
+    <style>
+        body { font-family: Montserrat, Arial, Helvetica, sans-serif; color: #000; margin: 0; background: #fffaf6; line-height: 1.5; }
+        .band { background: #fe5b26; color: #fff; padding: 3rem 1.25rem; text-align: center; }
+        .band h1 { margin: 0 0 .5rem; font-size: 2rem; line-height: 1.2; }
+        .band p { margin: 0; font-size: 1.1rem; }
+        main { max-width: 640px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; text-align: center; }
+        main p { font-size: 1.05rem; margin: 0 0 1rem; }
+        .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1.5rem; }
+        .btns a { flex: 0 1 220px; display: block; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 8px; }
+        .btns .main { background: #fe5b26; color: #fff; }
+        .btns .alt { background: #fff; color: #fe5b26; border: 2px solid #fe5b26; }
+    </style>
+</head>
+<body>
+    <div class="band">
+        <h1>You're booked in</h1>
+        <p>Thanks for booking with Oven &amp; BBQ Revive.</p>
+    </div>
+    <main>
+        <p>You'll get a confirmation email with your date and time. We'll give you a ring when we're on the way.</p>
+        <p>Need to change something? Call or WhatsApp us on <a href="tel:+447592463745" style="color:#fe5b26;font-weight:700">07592 463745</a>.</p>
+        <div class="btns">
+            <a class="main" href="/">Back to the home page</a>
+            <a class="alt" href="tel:+447592463745">Call us</a>
+        </div>
+    </main>
+    <script>
+        // If they signed up through the £10 pop-up, mark them as booked in MailerLite
+        // so the 24-hour reminder email doesn't go out.
+        (function () {
+            if (window.top !== window.self) return;
+            var email = null;
+            try { email = localStorage.getItem('rvEmail'); } catch (e) {}
+            if (!email) return;
+            var body = new URLSearchParams();
+            body.append('fields[email]', email);
+            body.append('ml-submit', '1');
+            body.append('anticsrf', 'true');
+            try {
+                fetch('https://assets.mailerlite.com/jsonp/2868882/forms/206865323114104546/subscribe',
+                      { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
+            } catch (e) {}
+        })();
+    </script>
+</body>
+</html>
