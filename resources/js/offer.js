@@ -59,6 +59,7 @@
     '.jan-pop .jan-small a{color:#555}' +
     '.jan-pop .jan-err{font-size:14px;color:#fe5b26;margin:0 0 10px;display:none}' +
     '.jan-pop .jan-x{position:absolute;top:6px;right:8px;background:none;border:0;font-size:28px;line-height:1;color:#fff;cursor:pointer;padding:4px 8px}' +
+    '@media (min-width:768px){.jan-pop{max-width:385px}.jan-head{padding:30px 24px 22px}.jan-head .jan-tag{font-size:13px}.jan-head .jan-big{font-size:62px}.jan-head .jan-sub{font-size:20px}.jan-main{padding:22px 24px 18px}.jan-pop p{font-size:16px}.jan-pop input[type=email]{font-size:17px;padding:13px 14px}.jan-pop .jan-book,.jan-pop button.jan-go{font-size:18px;padding:15px}.jan-pop .jan-code{font-size:29px}.jan-pop .jan-call{font-size:16px}.jan-pop .jan-small{font-size:12px}}' +
     '';
 
   function addCss() {
