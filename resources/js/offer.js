@@ -69,7 +69,7 @@
 
   function codeView() {
     return '' +
-      '<p>Here\'s your code. Enter it when you book.</p>' +
+      '<p>Enter this code when you book.</p>' +
       '<div class="jan-code" title="Tap to copy">' + CODE + '</div>' +
       '<span class="jan-copy" aria-live="polite">Tap the code to copy it</span>' +
       '<a class="jan-book" href="' + BOOK_URL + '">Book online</a>' +
