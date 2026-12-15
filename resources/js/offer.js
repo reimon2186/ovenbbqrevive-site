@@ -7,8 +7,8 @@
   var BOOK_URL = '/book';
   var SIGNUP_URL = 'https://assets.mailerlite.com/jsonp/2868882/forms/206865238723658781/subscribe';
 
-  var onBookPage = /^\/book\/?$/.test(location.pathname);
-  var onBookedPage = /^\/booked\/?$/.test(location.pathname);
+  var onBookPage = /^\/book(\.html)?\/?$/.test(location.pathname);
+  var onBookedPage = /^\/booked(\.html)?\/?$/.test(location.pathname);
 
   function store(key, val) {
     try {
