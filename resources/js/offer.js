@@ -74,7 +74,7 @@
       '<span class="jan-copy" aria-live="polite">Tap the code to copy it</span>' +
       '<a class="jan-book" href="' + BOOK_URL + '">Book online</a>' +
       '<a class="jan-call" href="tel:+447592463745">or call 07592 463745</a>' +
-      '<p class="jan-small">Ends 15 January. Works on any oven or range cooker clean. One per customer.</p>';
+      '<p class="jan-small">Ends 15<sup>th</sup> January. Works on any oven or range cooker clean. One per customer.</p>';
   }
 
   function sendSignup(email) {
